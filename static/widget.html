@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>声轨组件</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:transparent;overflow:hidden;
+    font-family:"Inter","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+    color:#f5efe7;-webkit-font-smoothing:antialiased;user-select:none}
+
+  .card{
+    position:absolute;inset:0;border-radius:18px;
+    background:rgba(20,16,14,.94);
+    border:1px solid rgba(255,246,236,.14);
+    box-shadow:0 16px 40px rgba(0,0,0,.5);
+    display:flex;align-items:center;gap:12px;
+    padding:12px 14px;overflow:hidden;cursor:default;
+  }
+  .card::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 0% 0%,rgba(233,184,114,.14),transparent 62%)}
+
+  .cover{width:56px;height:56px;border-radius:12px;flex:0 0 auto;overflow:hidden;
+    background:linear-gradient(140deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    display:grid;place-items:center;color:#6d6560;font-size:18px;position:relative;z-index:1}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+
+  .meta{flex:1;min-width:0;position:relative;z-index:1}
+  .name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub{font-size:11px;color:#a89e94;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tagline{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:10px;color:#6d6560}
+  .dot{width:5px;height:5px;border-radius:50%;background:#e9b872;box-shadow:0 0 6px rgba(233,184,114,.9)}
+
+  .ctrl{display:flex;align-items:center;gap:4px;position:relative;z-index:1;flex:0 0 auto}
+  button{-webkit-appearance:none;appearance:none;border:0;background:transparent;color:#a89e94;
+    cursor:pointer;display:grid;place-items:center;border-radius:50%;transition:.15s}
+  .t{width:28px;height:28px}
+  .t:hover{color:#f6d09a;background:rgba(255,255,255,.07)}
+  .play{width:36px;height:36px;background:#f5efe7;color:#151110}
+  .play:hover{background:#fff;color:#151110;transform:scale(1.05)}
+  .close{position:absolute;top:6px;right:6px;width:18px;height:18px;color:#6d6560;
+    opacity:0;transition:.15s;z-index:3}
+  .card:hover .close{opacity:1}
+  .close:hover{color:#f5efe7;background:rgba(255,255,255,.1)}
+
+  .prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.07);z-index:2}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6d09a,#e9b872);
+    transition:width .3s linear}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="cover" id="cover">♪</div>
+  <div class="meta">
+    <div class="name" id="name">尚未播放</div>
+    <div class="sub" id="sub">在播放器里选一首歌</div>
+    <div class="tagline" id="tagline"></div>
+  </div>
+  <div class="ctrl">
+    <button class="t" id="prev" title="上一首">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M7 5v14M19 5L9 12l10 7z" fill="currentColor"/></svg>
+    </button>
+    <button class="play" id="play" title="播放 / 暂停">
+      <svg class="i-play" viewBox="0 0 24 24" width="17" height="17"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" width="17" height="17" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+    </button>
+    <button class="t" id="next" title="下一首">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M17 5v14M5 5l10 7L5 19z" fill="currentColor"/></svg>
+    </button>
+  </div>
+  <button class="close" id="close" title="关闭组件">
+    <svg viewBox="0 0 24 24" width="12" height="12"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+  <div class="prog"><i id="progFill"></i></div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let lastToken = '';
+
+function cmd(c) {
+  fetch('/api/player/command', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ cmd: c }),
+  }).catch(() => { });
+}
+
+function render(s) {
+  if (!s || !s.token) {
+    $('#name').textContent = '尚未播放';
+    $('#sub').textContent = '在播放器里选一首歌';
+    $('#tagline').textContent = '';
+    $('#progFill').style.width = '0%';
+    return;
+  }
+  $('#name').textContent = s.title || '未知曲目';
+  $('#sub').textContent = s.artist || '未知艺人';
+
+  const bits = [];
+  if (s.lossless) bits.push('无损 ' + String(s.ext || '').toUpperCase());
+  else if (s.ext) bits.push(String(s.ext).toUpperCase());
+  if (s.source) bits.push(s.source);
+  $('#tagline').innerHTML = s.playing
+    ? `<span class="dot"></span>${bits.join(' · ')}`
+    : bits.join(' · ');
+
+  $('.i-play').style.display = s.playing ? 'none' : 'block';
+  $('.i-pause').style.display = s.playing ? 'block' : 'none';
+
+  if (s.has_cover && s.token !== lastToken) {
+    lastToken = s.token;
+    const img = new Image();
+    img.onload = () => { $('#cover').innerHTML = ''; $('#cover').appendChild(img); };
+    img.onerror = () => { $('#cover').textContent = '♪'; };
+    img.src = '/api/cover/' + s.token;
+  } else if (!s.has_cover) {
+    lastToken = s.token;
+    $('#cover').textContent = '♪';
+  }
+
+  const d = s.duration || 0, p = d ? Math.min(1, (s.position || 0) / d) : 0;
+  $('#progFill').style.width = (p * 100) + '%';
+}
+
+async function pull() {
+  try { render(await fetch('/api/player/state').then(r => r.json())); } catch (e) { }
+}
+
+$('#prev').onclick = () => cmd('prev');
+$('#next').onclick = () => cmd('next');
+$('#play').onclick = () => cmd('toggle');
+$('#close').onclick = () => fetch('/api/window/close_widget', { method: 'POST' }).catch(() => { });
+$('#card').ondblclick = () => fetch('/api/window/normal', { method: 'POST' }).catch(() => { });
+
+// 主窗口推送的状态 → 即时更新；同时低频轮询兜底
+try {
+  if (location.search.indexOf('nosse') < 0) {
+    const es = new EventSource('/api/player/events');
+    es.onmessage = (ev) => {
+      try {
+        const d = JSON.parse(ev.data);
+        if (d.state) render(d.state);
+      } catch (e) { }
+    };
+  }
+} catch (e) { }
+setInterval(pull, 2500);
+pull();
+</script>
+</body>
+</html>

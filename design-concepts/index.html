@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>声轨 Soundtrack · 四款 UI 方向评审</title>
+<link rel="icon" href="../static/icon-256.png">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/concept-a.css">
+<link rel="stylesheet" href="css/concept-b.css">
+<link rel="stylesheet" href="css/concept-c.css">
+<link rel="stylesheet" href="css/concept-d.css">
+</head>
+<body data-concept="a" data-mode="single">
+
+<!-- ============ 图标库 ============ -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="i-wave" viewBox="0 0 28 28"><rect x="2" y="11" width="3" height="6" rx="1.5" fill="currentColor"/><rect x="7" y="7" width="3" height="14" rx="1.5" fill="currentColor"/><rect x="12" y="3" width="3" height="22" rx="1.5" fill="currentColor"/><rect x="17" y="8" width="3" height="12" rx="1.5" fill="currentColor"/><rect x="22" y="12" width="3" height="4" rx="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.8 15.8L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.3v13.4a.6.6 0 0 0 .92.5l10.7-6.7a.6.6 0 0 0 0-1L8.92 4.8A.6.6 0 0 0 8 5.3z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.2" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6.5 5.5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.5 6.2v11.6a.6.6 0 0 1-.94.5L9.3 12.5a.6.6 0 0 1 0-1l8.26-5.8a.6.6 0 0 1 .94.5z" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M17.5 5.5v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5.5 6.2v11.6a.6.6 0 0 0 .94.5l8.26-5.8a.6.6 0 0 0 0-1L6.44 5.7a.6.6 0 0 0-.94.5z" fill="currentColor"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.2c4.6 0 6.4 10 11 10H21M3 17h3.2c1.5 0 2.8-1 3.9-2.4M13.9 9.4C15 8 16.2 7 17.2 7H21M18 4l3 3-3 3M18 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2.5l3.5 3.5L17 9.5M20.5 6H7a4 4 0 0 0-4 4v1M7 21.5L3.5 18 7 14.5M3.5 18H17a4 4 0 0 0 4-4v-1" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11m0 0l-4-4m4 4l4-4M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 9v8.2a2.1 2.1 0 11-1.6-2.05" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.2-4.4-9-9.1C1.6 7.6 3.8 4.5 7.2 4.5c2 0 3.6 1 4.8 2.6 1.2-1.6 2.8-2.6 4.8-2.6 3.4 0 5.6 3.1 4.2 6.4C19.2 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-widget" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="11.5" y="10.5" width="7" height="5.5" rx="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M7.5 14h9M7.5 10.5h5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-max" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m0 0l-5.5-5.5M19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.8 4.8L19.5 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-cassette" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.2" cy="12" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="15.8" cy="12" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 12h3M6 18.5l1.2-2.6h9.6l1.2 2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l1.9 8.1L22 12l-8.1 1.9L12 22l-1.9-8.1L2 12l8.1-1.9z" fill="currentColor"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H3v6M15 21h6v-6M3 3l7 7M21 21l-7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1.2 1.2M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 评审顶栏 ============ -->
+<header class="review-bar">
+  <div class="rv-brand">
+    <div class="rv-brand-mark"><svg viewBox="0 0 28 28"><use href="#i-wave"/></svg></div>
+    <div class="rv-brand-txt"><b>声轨</b><span>UI 方向评审 · 四选一</span></div>
+  </div>
+  <nav class="rv-tabs" aria-label="四款 UI 方案">
+    <button class="rv-tab is-active" data-go="a" type="button"><span class="swatch">A</span><span class="tt"><b>夜航电台</b><em>沉浸聆听</em></span><i class="picked-dot"></i></button>
+    <button class="rv-tab" data-go="b" type="button"><span class="swatch">B</span><span class="tt"><b>留声</b><em>编辑画报</em></span><i class="picked-dot"></i></button>
+    <button class="rv-tab" data-go="c" type="button"><span class="swatch">C</span><span class="tt"><b>磁带社</b><em>复古潮流</em></span><i class="picked-dot"></i></button>
+    <button class="rv-tab" data-go="d" type="button"><span class="swatch">D</span><span class="tt"><b>声谱台</b><em>专业工具</em></span><i class="picked-dot"></i></button>
+  </nav>
+  <div class="rv-right">
+    <button class="rv-link" id="overviewBtn" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>四款并排看</span></button>
+  </div>
+</header>
+
+<main class="review-stage" id="reviewStage">
+
+  <!-- ======================================================== -->
+  <!-- 方案 A · 夜航电台                                         -->
+  <!-- ======================================================== -->
+  <section class="concept-view is-active" data-view="a">
+    <div class="rv-caption">
+      <div class="rv-cap-left">
+        <span class="rv-cap-code">A / AFTER HOURS</span>
+        <span class="rv-cap-title">夜航电台<i>把播放页，变成一间深夜主播台。</i></span>
+        <span class="rv-cap-desc">navy × 珊瑚红，黑胶占据整块右屏，珊瑚色只留给「正在响」的那一首。</span>
+      </div>
+      <div class="rv-cap-right">
+        <div class="rv-tags"><span>沉浸聆听</span><span>深色氛围</span><span>适合夜里戴耳机</span></div>
+        <button class="rv-pick" data-pick="a" type="button"><svg viewBox="0 0 24 24"><path d="M12 20s-7.2-4.4-9-9.1C1.6 7.6 3.8 4.5 7.2 4.5c2 0 3.6 1 4.8 2.6 1.2-1.6 2.8-2.6 4.8-2.6 3.4 0 5.6 3.1 4.2 6.4C19.2 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/></svg>选这个方向</button>
+      </div>
+    </div>
+    <div class="screen-frame">
+      <div class="app app-a is-playing" id="appA">
+
+        <div class="aa-titlebar">
+          <div class="aa-tb-left"><span class="aa-live-dot"></span><span>ON AIR</span><i></i><span>声轨 2.4</span></div>
+          <div class="aa-tb-center">深夜电台 · 正在为你播放</div>
+          <div class="aa-tb-win"><button type="button" aria-label="最小化"><svg class="ic"><use href="#i-minus"/></svg></button><button type="button" aria-label="最大化"><svg class="ic"><use href="#i-max"/></svg></button><button type="button" class="is-close" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div>
+        </div>
+
+        <div class="aa-body">
+          <aside class="aa-side">
+            <div class="aa-brand">
+              <div class="aa-logo"><svg viewBox="0 0 28 28"><use href="#i-wave"/></svg></div>
+              <div><b>声轨</b><span>SOUNDTRACK</span></div>
+            </div>
+
+            <nav class="aa-nav" aria-label="主导航">
+              <button type="button" class="is-on"><svg class="ic"><use href="#i-search"/></svg><span>发现音乐</span><i class="aa-nav-key">1</i></button>
+              <button type="button"><svg class="ic"><use href="#i-play"/></svg><span>正在播放</span></button>
+              <button type="button"><svg class="ic"><use href="#i-queue"/></svg><span>播放队列</span><i class="aa-nav-cnt">7</i></button>
+              <button type="button"><svg class="ic"><use href="#i-download"/></svg><span>下载</span><i class="aa-nav-cnt is-coral">2</i></button>
+            </nav>
+
+            <div class="aa-side-block">
+              <div class="aa-k">最近搜索</div>
+              <ul class="aa-recent">
+                <li><button type="button" class="is-on"><span></span>周杰伦<em>86</em></button></li>
+                <li><button type="button"><span></span>坂本龙一<em>42</em></button></li>
+                <li><button type="button"><span></span>伍佰 &amp; China Blue<em>57</em></button></li>
+                <li><button type="button"><span></span>宇多田光<em>31</em></button></li>
+                <li><button type="button"><span></span>草东没有派对<em>24</em></button></li>
+              </ul>
+            </div>
+
+            <div class="aa-side-block aa-collections">
+              <div class="aa-k">常听歌单</div>
+              <button type="button" class="aa-col"><img src="assets/covers/qilixiang.jpg" alt=""><span><b>华语黄金年代</b><small>32 首 · 私人歌单</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
+              <button type="button" class="aa-col"><img src="assets/covers/secret.jpg" alt=""><span><b>雨天循环</b><small>18 首 · 私人歌单</small></span><svg class="ic"><use href="#i-chev"/></svg></button>
+            </div>
+
+            <div class="aa-side-foot">
+              <span class="aa-eq"><i></i><i></i><i></i><i></i></span>
+              <div><b>桌面歌词</b><small>已贴在桌面底部</small></div>
+              <button type="button" class="aa-switch is-on" aria-label="桌面歌词开关"><i></i></button>
+            </div>
+          </aside>
+
+          <main class="aa-main">
+            <form class="aa-search" onsubmit="return false">
+              <svg class="ic"><use href="#i-search"/></svg>
+              <input class="js-query-input" type="text" value="周杰伦" spellcheck="false" autocomplete="off" aria-label="搜索歌曲">
+              <button type="button" class="aa-clear" aria-label="清空搜索"><svg class="ic"><use href="#i-close"/></svg></button>
+              <kbd>Enter</kbd>
+            </form>
+
+            <div class="aa-sources">
+              <span class="aa-src-label">音乐源</span>
+              <button type="button" class="aa-chip is-on"><i></i>咪咕音乐<b>28</b></button>
+              <button type="button" class="aa-chip is-on"><i></i>网易云音乐<b>12</b></button>
+              <button type="button" class="aa-chip is-on"><i></i>酷我音乐<b>21</b></button>
+              <button type="button" class="aa-chip is-on"><i></i>QQ音乐<b>19</b></button>
+              <span class="aa-src-meta"><i></i>4 个源在线 · 0.72 秒</span>
+            </div>
+
+            <div class="aa-head">
+              <div>
+                <h1><span class="js-query">周杰伦</span><em>Jay Chou</em></h1>
+                <p>共 86 首 <i>·</i> 已显示前 8 首</p>
+              </div>
+              <button type="button" class="aa-playall js-playall"><svg class="ic"><use href="#i-play"/></svg>播放全部</button>
+            </div>
+
+            <div class="aa-cols"><span>#</span><span>歌曲</span><span>专辑</span><span>音质</span><span>时长</span><span>大小</span><span>来源</span></div>
+
+            <div class="aa-list">
+              <button type="button" class="aa-row is-playing" data-track="qingtian" data-title="晴天" data-artist="周杰伦" data-album="叶惠美" data-cover="assets/covers/qingtian.jpg" data-source="咪咕音乐" data-quality="FLAC · 30.4 MB" data-duration="04:29" data-elapsed="01:42">
+                <span class="aa-idx"><i>01</i><span class="aa-eq"><i></i><i></i><i></i></span></span>
+                <span class="aa-song"><img src="assets/covers/qingtian.jpg" alt=""><span><b>晴天</b><small>周杰伦</small></span></span>
+                <span class="aa-album">叶惠美</span>
+                <span class="aa-qual"><i>SQ</i><small>FLAC</small></span>
+                <span class="aa-time">04:29</span>
+                <span class="aa-size">30.4 MB</span>
+                <span class="aa-from">咪咕音乐</span>
+              </button>
+              <button type="button" class="aa-row" data-track="qilixiang" data-title="七里香" data-artist="周杰伦" data-album="七里香" data-cover="assets/covers/qilixiang.jpg" data-source="酷我音乐" data-quality="FLAC · 34.1 MB" data-duration="04:59" data-elapsed="02:06">
+                <span class="aa-idx"><i>02</i><span class="aa-eq"><i></i><i></i><i></i></span></span>
+                <span class="aa-song"><img src="assets/covers/qilixiang.jpg" alt=""><span><b>七里香</b><small>周杰伦</small></span></span>
+                <span class="aa-album">七里香</span>
+                <span class="aa-qual"><i>SQ</i><small>FLAC</small></span>
+                <span class="aa-time">04:59</span>
+                <span class="aa-size">34.1 MB</span>
+                <span class="aa-from">酷我音乐</span>
+              </button>
+              <button type="button" class="aa-row" data-track="yequ" data-title="夜曲" data-artist="周杰伦" data-album="十一月的萧邦" data-cover="assets/covers/yequ.jpg" data-source="QQ音乐" data-quality="FLAC · 26.8 MB" data-duration="03:46" data-elapsed="01:20">
+                <span class="aa-idx"><i>03</i><span class="aa-eq"><i></i><i></i><i></i></span></span>
+                <span class="aa-song"><img src="assets/covers/yequ.jpg" alt=""><span><b>夜曲</b><small>周杰伦</small></span></span>
+                <span class="aa-album">十一月的萧邦</span>
+                <span class="aa-qual"><i>SQ</i><small>FLAC</small></span>
+                <span class="aa-time">03:46</span>
+                <span class="aa-size">26.8 MB</span>
+                <span class="aa-from">QQ音乐</span>
+              </button>
+              <button type="button" class="aa-row" data-track="daoxiang" data-title="稻香" data-artist="周杰伦" data-album="魔杰座" data-cover="assets/covers/daoxiang.jpg" data-source="咪咕音乐" data-quality="FLAC · 26.3 MB" data-duration="03:43" data-elapsed="00:58">
+                <span class="aa-idx"><i>04</i><span class="aa-eq"><i></i><i></i><i></i></span></span>
+                <span class="aa-song"><img src="assets/covers/daoxiang.jpg" alt=""><span><b>稻香</b><small>周杰伦</small></span></span>
+                <span class="aa-album">魔杰座</span>
+                <span class="aa-qual"><i>SQ</i><small>FLAC</small></span>
+                <span class="aa-time">03:43</span>
+                <span class="aa-size">26.3 MB</span>
+                <span class="aa-from">咪咕音乐</span>
+              </button>
+              <button type="button" class="aa-row" data-track="secret" data-title="不能说的秘密" data-artist="周杰伦" data-album="不能说的秘密 电影原声带" data-cover="assets/covers/secret.jpg" data-source="酷我音乐" data-quality="FLAC · 33.6 MB" data-duration="04:50" data-elapsed="01:35">
+                <span class="aa-idx"><i>05</i><span class="aa-eq"><i></i><i></i><i></i></span></span>
+                <span class="aa-song"><img src="assets/covers/secret.jpg" alt=""><span><b>不能说的秘密</b><small>周杰伦</small></span></span>
+                <span class="aa-album">不能说的秘密 电影原声带</span>
+                <span class="aa-qual"><i>SQ</i><small>FLAC</small></span>
+                <span class="aa-time">04:50</span>
+                <span class="aa-size">33.6 MB</span>
+                <span class="aa-from">酷我音乐</span>
+              </button>
+              <button type="button" class="aa-row" data-track="qinghuaci" data-title="青花瓷" data-artist="周杰伦" data-album="我很忙" data-cover="assets/covers/qinghuaci.jpg" data-source="QQ音乐" data-quality="FLAC · 27.9 MB" data-duration="03:59" data-elapsed="01:12">
+                <span class="aa-idx"><i>06</i><span class="aa-eq"><i></i><i></i><i></i></span></span>
+                <span class="aa-song"><img src="assets/covers/qinghuaci.jpg" alt=""><span><b>青花瓷</b><small>周杰伦</small></span></span>
+                <span class="aa-album">我很忙</span>
+                <span class="aa-qual"><i>SQ</i><small>FLAC</small></span>
+                <span class="aa-time">03:59</span>
+                <span class="aa-size">27.9 MB</span>
+                <span class="aa-from">QQ音乐</span>
+              </button>
+              <button type="button" class="aa-row" data-track="jiandanai" data-title="简单爱" data-artist="周杰伦" data-album="范特西" data-cover="assets/covers/jiandanai.jpg" data-source="咪咕音乐" data-quality="FLAC · 31.2 MB" data-duration="04:31" data-elapsed="02:14">
+                <span class="aa-idx"><i>07</i><span class="aa-eq"><i></i><i></i><i></i></span></span>
+                <span class="aa-song"><img src="assets/covers/jiandanai.jpg" alt=""><span><b>简单爱</b><small>周杰伦</small></span></span>
+                <span class="aa-album">范特西</span>
+                <span class="aa-qual"><i>SQ</i><small>FLAC</small></span>
+                <span class="aa-time">04:31</span>
+                <span class="aa-size">31.2 MB</span>
+                <span class="aa-from">咪咕音乐</span>
+              </button>
+              <button type="button" class="aa-row" data-track="gaobai" data-title="告白气球" data-artist="周杰伦" data-album="周杰伦的床边故事" data-cover="assets/covers/gaobai.jpg" data-source="网易云音乐" data-quality="MP3 · 8.6 MB" data-duration="03:35" data-elapsed="01:03">
+                <span class="aa-idx"><i>08</i><span class="aa-eq"><i></i><i></i><i></i></span></span>
+                <span class="aa-song"><img src="assets/covers/gaobai.jpg" alt=""><span><b>告白气球</b><small>周杰伦</small></span></span>
+                <span class="aa-album">周杰伦的床边故事</span>
+                <span class="aa-qual is-hq"><i>HQ</i><small>MP3</small></span>
+                <span class="aa-time">03:35</span>
+                <span class="aa-size">8.6 MB</span>
+                <span class="aa-from">网易云音乐</span>
+              </button>
+            </div>
+
+            <div class="aa-foot-hint">
+              <span><kbd>↑</kbd><kbd>↓</kbd> 选歌</span><span><kbd>Enter</kbd> 播放</span><span><kbd>Space</kbd> 暂停</span>
+              <em>试试点一首别的歌，右屏会跟着换。</em>
+            </div>
+          </main>
+
+          <aside class="aa-now">
+            <div class="aa-now-top">
+              <span class="aa-onair"><i></i>ON AIR</span>
+              <span class="aa-now-track">TRACK 01 / 07</span>
+              <button type="button" class="aa-heart" aria-label="喜欢"><svg class="ic"><use href="#i-heart"/></svg></button>
+            </div>
+
+            <div class="aa-vinyl-wrap">
+              <div class="aa-vinyl-glow"></div>
+              <div class="aa-vinyl">
+                <div class="aa-vinyl-rotor js-vinyl">
+                  <img class="js-cover" src="assets/covers/qingtian.jpg" alt="晴天封面">
+                </div>
+                <div class="aa-vinyl-sheen"></div>
+                <span class="aa-spindle"></span>
+              </div>
+              <div class="aa-rpm">33<span>⅓</span><small>RPM · STEREO</small></div>
+            </div>
+
+            <div class="aa-now-info">
+              <span class="aa-now-kicker">正在播放</span>
+              <h2 class="js-title">晴天</h2>
+              <p><span class="js-artist">周杰伦</span><i>·</i><span class="js-album">叶惠美</span></p>
+              <div class="aa-now-tags"><span class="aa-sq">SQ 无损</span><span class="js-quality">FLAC · 30.4 MB</span><span class="js-source">咪咕音乐</span></div>
+            </div>
+
+            <div class="aa-lyric">
+              <p class="is-now">刮风这天 我试过握着你手</p>
+              <p>但偏偏 雨渐渐 大到我看你不见</p>
+            </div>
+
+            <div class="aa-progress">
+              <div class="aa-times"><span class="js-cur">01:42</span><span class="js-dur">04:29</span></div>
+              <div class="aa-bar"><i class="aa-bar-fill js-progress" style="width:38%"></i><b class="aa-knob js-knob" style="left:38%"></b></div>
+            </div>
+
+            <div class="aa-controls">
+              <button type="button" class="aa-ctl is-on" aria-label="随机播放"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+              <button type="button" class="aa-ctl" aria-label="上一首"><svg class="ic"><use href="#i-prev"/></svg></button>
+              <button type="button" class="aa-ctl-play js-play" aria-label="播放或暂停"><svg class="ic ic-play"><use href="#i-play"/></svg><svg class="ic ic-pause"><use href="#i-pause"/></svg></button>
+              <button type="button" class="aa-ctl" aria-label="下一首"><svg class="ic"><use href="#i-next"/></svg></button>
+              <button type="button" class="aa-ctl" aria-label="循环播放"><svg class="ic"><use href="#i-repeat"/></svg></button>
+            </div>
+
+            <div class="aa-now-foot">
+              <button type="button"><span class="aa-foot-ic">词</span>歌词</button>
+              <span class="aa-foot-mid">FLAC 直连 · 无二次压缩</span>
+              <button type="button"><svg class="ic"><use href="#i-download"/></svg>下载</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 方案 B · 留声                                             -->
+  <!-- ======================================================== -->
+  <section class="concept-view" data-view="b">
+    <div class="rv-caption">
+      <div class="rv-cap-left">
+        <span class="rv-cap-code">B / LINER NOTES</span>
+        <span class="rv-cap-title">留声<i>像一本会发声的唱片内页。</i></span>
+        <span class="rv-cap-desc">纸白 × 钴蓝 × 荧光黄，大字号宋体把搜索词变成海报，播放器是一张带硬阴影的唱片卡。</span>
+      </div>
+      <div class="rv-cap-right">
+        <div class="rv-tags"><span>编辑画报</span><span>浅色纸张</span><span>适合白天与办公桌</span></div>
+        <button class="rv-pick" data-pick="b" type="button"><svg viewBox="0 0 24 24"><path d="M12 20s-7.2-4.4-9-9.1C1.6 7.6 3.8 4.5 7.2 4.5c2 0 3.6 1 4.8 2.6 1.2-1.6 2.8-2.6 4.8-2.6 3.4 0 5.6 3.1 4.2 6.4C19.2 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/></svg>选这个方向</button>
+      </div>
+    </div>
+    <div class="screen-frame">
+      <div class="app app-b is-playing" id="appB">
+
+        <div class="bb-titlebar">
+          <div class="bb-tb-brand"><span class="bb-tb-mark"><svg viewBox="0 0 28 28"><use href="#i-wave"/></svg></span><span>声轨</span><em>SOUNDTRACK · LINER NOTES</em></div>
+          <div class="bb-tb-center">周杰伦 — 搜索</div>
+          <div class="bb-tb-win"><button type="button" aria-label="最小化"><svg class="ic"><use href="#i-minus"/></svg></button><button type="button" aria-label="最大化"><svg class="ic"><use href="#i-max"/></svg></button><button type="button" class="is-close" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div>
+        </div>
+
+        <div class="bb-body">
+          <aside class="bb-rail">
+            <div class="bb-rail-logo"><svg viewBox="0 0 28 28"><use href="#i-wave"/></svg></div>
+            <nav aria-label="主导航">
+              <button type="button" class="is-on" aria-label="发现音乐"><svg class="ic"><use href="#i-search"/></svg></button>
+              <button type="button" aria-label="正在播放"><svg class="ic"><use href="#i-play"/></svg></button>
+              <button type="button" aria-label="播放队列"><svg class="ic"><use href="#i-queue"/></svg><i>7</i></button>
+              <button type="button" aria-label="下载"><svg class="ic"><use href="#i-download"/></svg><i class="is-lime">2</i></button>
+            </nav>
+            <div class="bb-rail-bottom">
+              <button type="button" aria-label="桌面歌词"><span>词</span></button>
+              <button type="button" aria-label="设置"><svg class="ic"><use href="#i-settings"/></svg></button>
+              <span class="bb-avatar">J</span>
+            </div>
+          </aside>
+
+          <main class="bb-main">
+            <div class="bb-content">
+              <form class="bb-search" onsubmit="return false">
+                <span class="bb-search-ic"><svg class="ic"><use href="#i-search"/></svg></span>
+                <label class="bb-search-field">
+                  <span class="bb-search-tag">搜索</span>
+                  <input class="js-query-input" type="text" value="周杰伦" spellcheck="false" autocomplete="off" aria-label="搜索歌曲">
+                </label>
+                <button type="button" class="bb-search-clear" aria-label="清空"><svg class="ic"><use href="#i-close"/></svg></button>
+                <kbd>Enter</kbd>
+                <button type="button" class="bb-search-go"><span class="js-query">周杰伦</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+              </form>
+
+              <div class="bb-sources">
+                <span class="bb-src-k">音源</span>
+                <button type="button" class="bb-chip is-on">全部<b>86</b></button>
+                <button type="button" class="bb-chip"><i class="d1"></i>咪咕音乐<b>28</b></button>
+                <button type="button" class="bb-chip"><i class="d2"></i>网易云音乐<b>12</b></button>
+                <button type="button" class="bb-chip"><i class="d3"></i>酷我音乐<b>21</b></button>
+                <button type="button" class="bb-chip"><i class="d4"></i>QQ音乐<b>19</b></button>
+                <span class="bb-src-meta">4 个源在线 <i>·</i> 用时 0.72 秒</span>
+              </div>
+
+              <div class="bb-head">
+                <div class="bb-head-title">
+                  <h1><span class="js-query">周杰伦</span><em>Jay Chou</em></h1>
+                  <p>华语流行 · 2000—2026 <span>／</span> 找到 86 首，每一首都标好了来源与大小</p>
+                </div>
+                <div class="bb-head-right">
+                  <div class="bb-count"><b>86</b><span>首结果<br><i>4 个音源</i></span></div>
+                  <button type="button" class="bb-playall js-playall"><svg class="ic"><use href="#i-play"/></svg><span>播放全部</span></button>
+                </div>
+              </div>
+
+              <div class="bb-cols"><span>序号</span><span>歌曲 / 艺人</span><span>专辑</span><span>音质</span><span>时长</span><span>大小</span><span>来源</span><span></span></div>
+
+              <div class="bb-list">
+                <button type="button" class="bb-row is-playing" data-track="qingtian" data-title="晴天" data-artist="周杰伦" data-album="叶惠美" data-year="2003" data-cover="assets/covers/qingtian.jpg" data-source="咪咕音乐" data-quality="FLAC · 30.4 MB" data-badge="SQ" data-duration="04:29" data-elapsed="01:42">
+                  <span class="bb-no">01</span>
+                  <span class="bb-song"><img src="assets/covers/qingtian.jpg" alt=""><span><b>晴天</b><small>周杰伦</small></span></span>
+                  <span class="bb-album">叶惠美</span>
+                  <span class="bb-qual"><i>SQ</i><small>FLAC</small></span>
+                  <span class="bb-time">04:29</span>
+                  <span class="bb-size">30.4 MB</span>
+                  <span class="bb-from">咪咕音乐</span>
+                  <span class="bb-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                </button>
+                <button type="button" class="bb-row" data-track="qilixiang" data-title="七里香" data-artist="周杰伦" data-album="七里香" data-year="2004" data-cover="assets/covers/qilixiang.jpg" data-source="酷我音乐" data-quality="FLAC · 34.1 MB" data-badge="SQ" data-duration="04:59" data-elapsed="02:06">
+                  <span class="bb-no">02</span>
+                  <span class="bb-song"><img src="assets/covers/qilixiang.jpg" alt=""><span><b>七里香</b><small>周杰伦</small></span></span>
+                  <span class="bb-album">七里香</span>
+                  <span class="bb-qual"><i>SQ</i><small>FLAC</small></span>
+                  <span class="bb-time">04:59</span>
+                  <span class="bb-size">34.1 MB</span>
+                  <span class="bb-from">酷我音乐</span>
+                  <span class="bb-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                </button>
+                <button type="button" class="bb-row" data-track="yequ" data-title="夜曲" data-artist="周杰伦" data-album="十一月的萧邦" data-year="2005" data-cover="assets/covers/yequ.jpg" data-source="QQ音乐" data-quality="FLAC · 26.8 MB" data-badge="SQ" data-duration="03:46" data-elapsed="01:20">
+                  <span class="bb-no">03</span>
+                  <span class="bb-song"><img src="assets/covers/yequ.jpg" alt=""><span><b>夜曲</b><small>周杰伦</small></span></span>
+                  <span class="bb-album">十一月的萧邦</span>
+                  <span class="bb-qual"><i>SQ</i><small>FLAC</small></span>
+                  <span class="bb-time">03:46</span>
+                  <span class="bb-size">26.8 MB</span>
+                  <span class="bb-from">QQ音乐</span>
+                  <span class="bb-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                </button>
+                <button type="button" class="bb-row" data-track="daoxiang" data-title="稻香" data-artist="周杰伦" data-album="魔杰座" data-year="2008" data-cover="assets/covers/daoxiang.jpg" data-source="咪咕音乐" data-quality="FLAC · 26.3 MB" data-badge="SQ" data-duration="03:43" data-elapsed="00:58">
+                  <span class="bb-no">04</span>
+                  <span class="bb-song"><img src="assets/covers/daoxiang.jpg" alt=""><span><b>稻香</b><small>周杰伦</small></span></span>
+                  <span class="bb-album">魔杰座</span>
+                  <span class="bb-qual"><i>SQ</i><small>FLAC</small></span>
+                  <span class="bb-time">03:43</span>
+                  <span class="bb-size">26.3 MB</span>
+                  <span class="bb-from">咪咕音乐</span>
+                  <span class="bb-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                </button>
+                <button type="button" class="bb-row" data-track="secret" data-title="不能说的秘密" data-artist="周杰伦" data-album="不能说的秘密 电影原声带" data-year="2007" data-cover="assets/covers/secret.jpg" data-source="酷我音乐" data-quality="FLAC · 33.6 MB" data-badge="SQ" data-duration="04:50" data-elapsed="01:35">
+                  <span class="bb-no">05</span>
+                  <span class="bb-song"><img src="assets/covers/secret.jpg" alt=""><span><b>不能说的秘密</b><small>周杰伦</small></span></span>
+                  <span class="bb-album">不能说的秘密 电影原声带</span>
+                  <span class="bb-qual"><i>SQ</i><small>FLAC</small></span>
+                  <span class="bb-time">04:50</span>
+                  <span class="bb-size">33.6 MB</span>
+                  <span class="bb-from">酷我音乐</span>
+                  <span class="bb-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                </button>
+                <button type="button" class="bb-row" data-track="qinghuaci" data-title="青花瓷" data-artist="周杰伦" data-album="我很忙" data-year="2007" data-cover="assets/covers/qinghuaci.jpg" data-source="QQ音乐" data-quality="FLAC · 27.9 MB" data-badge="SQ" data-duration="03:59" data-elapsed="01:12">
+                  <span class="bb-no">06</span>
+                  <span class="bb-song"><img src="assets/covers/qinghuaci.jpg" alt=""><span><b>青花瓷</b><small>周杰伦</small></span></span>
+                  <span class="bb-album">我很忙</span>
+                  <span class="bb-qual"><i>SQ</i><small>FLAC</small></span>
+                  <span class="bb-time">03:59</span>
+                  <span class="bb-size">27.9 MB</span>
+                  <span class="bb-from">QQ音乐</span>
+                  <span class="bb-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                </button>
+                <button type="button" class="bb-row" data-track="gaobai" data-title="告白气球" data-artist="周杰伦" data-album="周杰伦的床边故事" data-year="2016" data-cover="assets/covers/gaobai.jpg" data-source="网易云音乐" data-quality="MP3 · 8.6 MB" data-badge="HQ" data-duration="03:35" data-elapsed="01:03">
+                  <span class="bb-no">07</span>
+                  <span class="bb-song"><img src="assets/covers/gaobai.jpg" alt=""><span><b>告白气球</b><small>周杰伦</small></span></span>
+                  <span class="bb-album">周杰伦的床边故事</span>
+                  <span class="bb-qual is-hq"><i>HQ</i><small>MP3</small></span>
+                  <span class="bb-time">03:35</span>
+                  <span class="bb-size">8.6 MB</span>
+                  <span class="bb-from">网易云音乐</span>
+                  <span class="bb-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                </button>
+                <button type="button" class="bb-row" data-track="jiandanai" data-title="简单爱" data-artist="周杰伦" data-album="范特西" data-year="2001" data-cover="assets/covers/jiandanai.jpg" data-source="咪咕音乐" data-quality="FLAC · 31.2 MB" data-badge="SQ" data-duration="04:31" data-elapsed="02:14">
+                  <span class="bb-no">08</span>
+                  <span class="bb-song"><img src="assets/covers/jiandanai.jpg" alt=""><span><b>简单爱</b><small>周杰伦</small></span></span>
+                  <span class="bb-album">范特西</span>
+                  <span class="bb-qual"><i>SQ</i><small>FLAC</small></span>
+                  <span class="bb-time">04:31</span>
+                  <span class="bb-size">31.2 MB</span>
+                  <span class="bb-from">咪咕音乐</span>
+                  <span class="bb-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                </button>
+              </div>
+
+              <div class="bb-foot"><span>显示 1—8 / 86 首</span><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 播放</span><span><kbd>/</kbd> 搜索</span><em>点任意一行，右边那张唱片卡会翻面。</em></div>
+            </div>
+
+            <aside class="bb-card">
+              <div class="bb-card-top"><span class="bb-card-now"><i></i>正在播放</span><span class="bb-card-no">TRACK 01 / 07</span></div>
+
+              <div class="bb-cover-wrap">
+                <div class="bb-cover-back"></div>
+                <img class="bb-cover js-cover" src="assets/covers/qingtian.jpg" alt="晴天封面">
+                <span class="bb-cover-tag js-album-tag">叶惠美 · 2003</span>
+                <span class="bb-cover-spin js-disc"><svg viewBox="0 0 28 28"><use href="#i-wave"/></svg></span>
+              </div>
+
+              <div class="bb-now-head">
+                <h2 class="js-title">晴天</h2>
+                <button type="button" class="bb-heart" aria-label="喜欢"><svg class="ic"><use href="#i-heart"/></svg></button>
+              </div>
+              <p class="bb-now-artist"><span class="js-artist">周杰伦</span><i>·</i><span class="js-album">叶惠美</span></p>
+              <div class="bb-now-meta">
+                <span class="bb-sq js-badge">SQ</span><span class="js-quality">FLAC · 30.4 MB</span><span class="bb-dot">·</span><span class="js-source">咪咕音乐</span><span class="bb-now-dur js-dur">04:29</span>
+              </div>
+
+              <div class="bb-progress">
+                <div class="bb-bar"><i class="js-progress" style="width:38%"></i><b class="js-knob" style="left:38%"></b></div>
+                <div class="bb-times"><span class="js-cur">01:42</span><span class="js-dur">04:29</span></div>
+              </div>
+
+              <div class="bb-controls">
+                <button type="button" class="bb-ctl" aria-label="随机播放"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+                <button type="button" class="bb-ctl" aria-label="上一首"><svg class="ic"><use href="#i-prev"/></svg></button>
+                <button type="button" class="bb-ctl-play js-play" aria-label="播放或暂停"><svg class="ic ic-play"><use href="#i-play"/></svg><svg class="ic ic-pause"><use href="#i-pause"/></svg></button>
+                <button type="button" class="bb-ctl" aria-label="下一首"><svg class="ic"><use href="#i-next"/></svg></button>
+                <button type="button" class="bb-ctl" aria-label="循环播放"><svg class="ic"><use href="#i-repeat"/></svg></button>
+              </div>
+
+              <blockquote class="bb-quote">“刮风这天，我试过握着你手。”</blockquote>
+
+              <div class="bb-upnext">
+                <div class="bb-upnext-head"><span>接下来</span><button type="button">播放队列 7 <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+                <button type="button" class="bb-up"><img src="assets/covers/qilixiang.jpg" alt=""><span><b>七里香</b><small>周杰伦 · 七里香</small></span><em>04:59</em></button>
+                <button type="button" class="bb-up"><img src="assets/covers/yequ.jpg" alt=""><span><b>夜曲</b><small>周杰伦 · 十一月的萧邦</small></span><em>03:46</em></button>
+              </div>
+            </aside>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 方案 C · 磁带社                                           -->
+  <!-- ======================================================== -->
+  <section class="concept-view" data-view="c">
+    <div class="rv-caption">
+      <div class="rv-cap-left">
+        <span class="rv-cap-code">C / CASSETTE CLUB</span>
+        <span class="rv-cap-title">磁带社<i>把找歌、下载、播放，装进一盒彩色磁带。</i></span>
+        <span class="rv-cap-desc">橙 × 奶油黄 × 天蓝，粗描边与硬投影，播放器是一台会转动的磁带机，每一行结果都像一盒待拆的新磁带。</span>
+      </div>
+      <div class="rv-cap-right">
+        <div class="rv-tags"><span>复古潮流</span><span>明快有记忆点</span><span>适合想让 App 更有个性</span></div>
+        <button class="rv-pick" data-pick="c" type="button"><svg viewBox="0 0 24 24"><path d="M12 20s-7.2-4.4-9-9.1C1.6 7.6 3.8 4.5 7.2 4.5c2 0 3.6 1 4.8 2.6 1.2-1.6 2.8-2.6 4.8-2.6 3.4 0 5.6 3.1 4.2 6.4C19.2 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/></svg>选这个方向</button>
+      </div>
+    </div>
+    <div class="screen-frame">
+      <div class="app app-c" id="appC">
+
+        <div class="cc-titlebar">
+          <div class="cc-dots"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
+          <div class="cc-tb-title">声轨 · 把喜欢的歌装进磁带里</div>
+          <div class="cc-tb-win"><button type="button" aria-label="最小化"><svg class="ic"><use href="#i-minus"/></svg></button><button type="button" aria-label="最大化"><svg class="ic"><use href="#i-max"/></svg></button><button type="button" class="is-close" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div>
+        </div>
+
+        <div class="cc-body">
+          <aside class="cc-side">
+            <div class="cc-brand">
+              <div class="cc-logo"><svg viewBox="0 0 24 24"><use href="#i-cassette"/></svg></div>
+              <div><b>声轨</b><span>SOUNDTRACK CLUB</span></div>
+            </div>
+
+            <nav class="cc-nav" aria-label="主导航">
+              <button type="button" class="cc-nav-item is-on"><svg class="ic"><use href="#i-search"/></svg><span>发现音乐</span><em>1</em></button>
+              <button type="button" class="cc-nav-item"><svg class="ic"><use href="#i-play"/></svg><span>正在播放</span><small class="cc-live">LIVE</small></button>
+              <button type="button" class="cc-nav-item"><svg class="ic"><use href="#i-queue"/></svg><span>播放队列</span><i class="cc-pill">7</i></button>
+              <button type="button" class="cc-nav-item"><svg class="ic"><use href="#i-download"/></svg><span>我的下载</span><i class="cc-pill is-ink">2</i></button>
+              <button type="button" class="cc-nav-item"><svg class="ic"><use href="#i-heart"/></svg><span>我喜欢的</span><i class="cc-pill is-sky">12</i></button>
+            </nav>
+
+            <div class="cc-note">
+              <span class="cc-note-en">Side A · rainy day mix</span>
+              <b>雨天循环</b>
+              <p>18 首 · 已下载 6 首</p>
+              <div class="cc-note-reels"><i></i><i></i></div>
+            </div>
+
+            <div class="cc-badge-round"><span>4 个源</span><b>全在线!</b><i>♪</i></div>
+
+            <div class="cc-side-user">
+              <span class="cc-user-av">J</span>
+              <div><b>本地听众</b><small>桌面歌词已打开</small></div>
+              <button type="button" aria-label="设置"><svg class="ic"><use href="#i-settings"/></svg></button>
+            </div>
+          </aside>
+
+          <div class="cc-main">
+            <header class="cc-top">
+              <form class="cc-search" onsubmit="return false">
+                <div class="cc-search-box">
+                  <svg class="ic"><use href="#i-search"/></svg>
+                  <input class="js-query-input" type="text" value="周杰伦" spellcheck="false" autocomplete="off" aria-label="搜索歌曲">
+                  <button type="button" class="cc-search-clear" aria-label="清空"><svg class="ic"><use href="#i-close"/></svg></button>
+                  <kbd>Enter</kbd>
+                </div>
+                <button type="button" class="cc-search-go"><span>搜索</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+              </form>
+              <div class="cc-pref">
+                <span>无损优先</span>
+                <button type="button" class="cc-switch is-on" aria-label="无损优先"><i></i></button>
+              </div>
+              <span class="cc-top-av">J</span>
+            </header>
+
+            <div class="cc-content">
+              <section class="cc-results">
+                <div class="cc-res-head">
+                  <div>
+                    <h2>搜到 <mark class="js-query">周杰伦</mark> 的歌</h2>
+                    <p><span class="cc-ok"><svg class="ic"><use href="#i-check"/></svg></span>4 个音源都响应了 <i>·</i> 共 86 首，先给你看最稳的 7 首</p>
+                  </div>
+                  <button type="button" class="cc-playall js-playall"><svg class="ic"><use href="#i-play"/></svg>播放全部</button>
+                </div>
+
+                <div class="cc-sources">
+                  <span class="cc-src-k">音源</span>
+                  <button type="button" class="cc-src" style="--rot:-1.2deg;--chip:#ffffff">咪咕音乐<b>28</b></button>
+                  <button type="button" class="cc-src" style="--rot:.9deg;--chip:#b9f2cf">网易云音乐<b>12</b></button>
+                  <button type="button" class="cc-src" style="--rot:-.7deg;--chip:#9bd9ff">酷我音乐<b>21</b></button>
+                  <button type="button" class="cc-src" style="--rot:.8deg;--chip:#ffc0dc">QQ音乐<b>19</b></button>
+                  <span class="cc-src-all">86 首 / 0.72 秒</span>
+                </div>
+
+                <div class="cc-list">
+                  <button type="button" class="cc-row is-playing" data-track="qingtian" data-title="晴天" data-artist="周杰伦" data-album="叶惠美" data-cover="assets/covers/qingtian.jpg" data-source="咪咕音乐" data-quality="FLAC 无损" data-size="30.4 MB" data-badge="SQ" data-duration="04:29" data-elapsed="01:42">
+                    <span class="cc-num"><i>01</i><span class="cc-eq"><i></i><i></i><i></i></span></span>
+                    <img class="cc-cover" src="assets/covers/qingtian.jpg" alt="晴天封面">
+                    <span class="cc-info"><b>晴天</b><small>周杰伦 · 叶惠美</small></span>
+                    <span class="cc-tags"><i class="cc-q">FLAC <em>SQ</em></i><i class="cc-src-tag s-migu">咪咕音乐</i></span>
+                    <span class="cc-meta"><b>04:29</b><small>30.4 MB</small></span>
+                    <span class="cc-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                  </button>
+                  <button type="button" class="cc-row" data-track="qilixiang" data-title="七里香" data-artist="周杰伦" data-album="七里香" data-cover="assets/covers/qilixiang.jpg" data-source="酷我音乐" data-quality="FLAC 无损" data-size="34.1 MB" data-badge="SQ" data-duration="04:59" data-elapsed="02:06">
+                    <span class="cc-num"><i>02</i><span class="cc-eq"><i></i><i></i><i></i></span></span>
+                    <img class="cc-cover" src="assets/covers/qilixiang.jpg" alt="七里香封面">
+                    <span class="cc-info"><b>七里香</b><small>周杰伦 · 七里香</small></span>
+                    <span class="cc-tags"><i class="cc-q">FLAC <em>SQ</em></i><i class="cc-src-tag s-kuwo">酷我音乐</i></span>
+                    <span class="cc-meta"><b>04:59</b><small>34.1 MB</small></span>
+                    <span class="cc-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                  </button>
+                  <button type="button" class="cc-row" data-track="yequ" data-title="夜曲" data-artist="周杰伦" data-album="十一月的萧邦" data-cover="assets/covers/yequ.jpg" data-source="QQ音乐" data-quality="FLAC 无损" data-size="26.8 MB" data-badge="SQ" data-duration="03:46" data-elapsed="01:20">
+                    <span class="cc-num"><i>03</i><span class="cc-eq"><i></i><i></i><i></i></span></span>
+                    <img class="cc-cover" src="assets/covers/yequ.jpg" alt="夜曲封面">
+                    <span class="cc-info"><b>夜曲</b><small>周杰伦 · 十一月的萧邦</small></span>
+                    <span class="cc-tags"><i class="cc-q">FLAC <em>SQ</em></i><i class="cc-src-tag s-qq">QQ音乐</i></span>
+                    <span class="cc-meta"><b>03:46</b><small>26.8 MB</small></span>
+                    <span class="cc-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                  </button>
+                  <button type="button" class="cc-row" data-track="daoxiang" data-title="稻香" data-artist="周杰伦" data-album="魔杰座" data-cover="assets/covers/daoxiang.jpg" data-source="咪咕音乐" data-quality="FLAC 无损" data-size="26.3 MB" data-badge="SQ" data-duration="03:43" data-elapsed="00:58">
+                    <span class="cc-num"><i>04</i><span class="cc-eq"><i></i><i></i><i></i></span></span>
+                    <img class="cc-cover" src="assets/covers/daoxiang.jpg" alt="稻香封面">
+                    <span class="cc-info"><b>稻香</b><small>周杰伦 · 魔杰座</small></span>
+                    <span class="cc-tags"><i class="cc-q">FLAC <em>SQ</em></i><i class="cc-src-tag s-migu">咪咕音乐</i></span>
+                    <span class="cc-meta"><b>03:43</b><small>26.3 MB</small></span>
+                    <span class="cc-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                  </button>
+                  <button type="button" class="cc-row" data-track="secret" data-title="不能说的秘密" data-artist="周杰伦" data-album="不能说的秘密 电影原声带" data-cover="assets/covers/secret.jpg" data-source="酷我音乐" data-quality="FLAC 无损" data-size="33.6 MB" data-badge="SQ" data-duration="04:50" data-elapsed="01:35">
+                    <span class="cc-num"><i>05</i><span class="cc-eq"><i></i><i></i><i></i></span></span>
+                    <img class="cc-cover" src="assets/covers/secret.jpg" alt="不能说的秘密封面">
+                    <span class="cc-info"><b>不能说的秘密</b><small>周杰伦 · 不能说的秘密 电影原声带</small></span>
+                    <span class="cc-tags"><i class="cc-q">FLAC <em>SQ</em></i><i class="cc-src-tag s-kuwo">酷我音乐</i></span>
+                    <span class="cc-meta"><b>04:50</b><small>33.6 MB</small></span>
+                    <span class="cc-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                  </button>
+                  <button type="button" class="cc-row" data-track="qinghuaci" data-title="青花瓷" data-artist="周杰伦" data-album="我很忙" data-cover="assets/covers/qinghuaci.jpg" data-source="QQ音乐" data-quality="FLAC 无损" data-size="27.9 MB" data-badge="SQ" data-duration="03:59" data-elapsed="01:12">
+                    <span class="cc-num"><i>06</i><span class="cc-eq"><i></i><i></i><i></i></span></span>
+                    <img class="cc-cover" src="assets/covers/qinghuaci.jpg" alt="青花瓷封面">
+                    <span class="cc-info"><b>青花瓷</b><small>周杰伦 · 我很忙</small></span>
+                    <span class="cc-tags"><i class="cc-q">FLAC <em>SQ</em></i><i class="cc-src-tag s-qq">QQ音乐</i></span>
+                    <span class="cc-meta"><b>03:59</b><small>27.9 MB</small></span>
+                    <span class="cc-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                  </button>
+                  <button type="button" class="cc-row" data-track="gaobai" data-title="告白气球" data-artist="周杰伦" data-album="周杰伦的床边故事" data-cover="assets/covers/gaobai.jpg" data-source="网易云音乐" data-quality="MP3 标准" data-size="8.6 MB" data-badge="HQ" data-duration="03:35" data-elapsed="01:03">
+                    <span class="cc-num"><i>07</i><span class="cc-eq"><i></i><i></i><i></i></span></span>
+                    <img class="cc-cover" src="assets/covers/gaobai.jpg" alt="告白气球封面">
+                    <span class="cc-info"><b>告白气球</b><small>周杰伦 · 周杰伦的床边故事</small></span>
+                    <span class="cc-tags"><i class="cc-q is-hq">MP3 <em>HQ</em></i><i class="cc-src-tag s-netease">网易云音乐</i></span>
+                    <span class="cc-meta"><b>03:35</b><small>8.6 MB</small></span>
+                    <span class="cc-dl"><svg class="ic"><use href="#i-download"/></svg></span>
+                  </button>
+                </div>
+
+                <div class="cc-foot-hint"><span><kbd>↑</kbd><kbd>↓</kbd> 选歌</span><span><kbd>Enter</kbd> 播放</span><em>点一行，磁带机就会换一盒「新带」。</em></div>
+              </section>
+
+              <aside class="cc-deck">
+                <div class="cc-deck-card">
+                  <div class="cc-deck-top">
+                    <span class="cc-now-pill">NOW PLAYING</span>
+                    <span class="cc-side-label">SIDE A <i>·</i> 01</span>
+                  </div>
+
+                  <div class="cc-tape">
+                    <div class="cc-tape-label">
+                      <img class="js-cover" src="assets/covers/qingtian.jpg" alt="晴天封面">
+                      <div class="cc-tape-meta"><b class="js-title">晴天</b><span class="js-artist">周杰伦</span><small>叶惠美 · 2003</small></div>
+                      <em>A</em>
+                    </div>
+                    <div class="cc-tape-window">
+                      <div class="cc-reel js-reel"><i></i></div>
+                      <span class="cc-tape-band"></span>
+                      <div class="cc-reel js-reel"><i></i></div>
+                    </div>
+                    <i class="cc-screw s1"></i><i class="cc-screw s2"></i><i class="cc-screw s3"></i><i class="cc-screw s4"></i>
+                  </div>
+
+                  <div class="cc-track-head">
+                    <div><h3 class="js-title">晴天</h3><p><span class="js-artist">周杰伦</span> · <span class="js-album">叶惠美</span></p></div>
+                    <button type="button" class="cc-heart" aria-label="喜欢"><svg class="ic"><use href="#i-heart"/></svg></button>
+                  </div>
+
+                  <div class="cc-track-tags">
+                    <span class="cc-tag-quality js-quality-tag">FLAC 无损</span>
+                    <span class="cc-tag-size js-quality">30.4 MB</span>
+                    <span class="cc-tag-src js-source">咪咕音乐</span>
+                  </div>
+
+                  <div class="cc-progress">
+                    <div class="cc-bar"><i class="js-progress" style="width:38%"></i><b class="js-knob" style="left:38%"></b></div>
+                    <div class="cc-times"><span class="js-cur">01:42</span><span class="js-dur">04:29</span></div>
+                  </div>
+
+                  <div class="cc-controls">
+                    <button type="button" class="cc-ctl is-on" aria-label="随机播放"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+                    <button type="button" class="cc-ctl" aria-label="上一首"><svg class="ic"><use href="#i-prev"/></svg></button>
+                    <button type="button" class="cc-play js-play" aria-label="播放或暂停"><svg class="ic ic-play"><use href="#i-play"/></svg><svg class="ic ic-pause"><use href="#i-pause"/></svg></button>
+                    <button type="button" class="cc-ctl" aria-label="下一首"><svg class="ic"><use href="#i-next"/></svg></button>
+                    <button type="button" class="cc-ctl" aria-label="循环播放"><svg class="ic"><use href="#i-repeat"/></svg></button>
+                  </div>
+
+                  <div class="cc-lyric"><span>♫</span><p>刮风这天 我试过握着你手</p></div>
+
+                  <div class="cc-upnext">
+                    <span class="cc-upnext-k">下一盒</span>
+                    <button type="button" class="cc-up"><em>02</em><img src="assets/covers/qilixiang.jpg" alt=""><b>七里香</b><small>04:59</small></button>
+                    <button type="button" class="cc-up"><em>03</em><img src="assets/covers/yequ.jpg" alt=""><b>夜曲</b><small>03:46</small></button>
+                  </div>
+
+                  <div class="cc-deck-foot">
+                    <button type="button"><span class="cc-foot-sq">词</span>桌面歌词</button>
+                    <span class="cc-deck-dots"><i></i><i></i><i></i></span>
+                    <button type="button"><svg class="ic"><use href="#i-download"/></svg>下载 FLAC</button>
+                  </div>
+                </div>
+                <div class="cc-burst"><span>SQ</span><b>FLAC</b><small>无损!</small></div>
+                <svg class="cc-spark sp1" viewBox="0 0 24 24"><use href="#i-star"/></svg>
+                <svg class="cc-spark sp2" viewBox="0 0 24 24"><use href="#i-star"/></svg>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================== -->
+  <!-- 方案 D · 声谱台                                           -->
+  <!-- ======================================================== -->
+  <section class="concept-view" data-view="d">
+    <div class="rv-caption">
+      <div class="rv-cap-left">
+        <span class="rv-cap-code">D / SIGNAL DESK</span>
+        <span class="rv-cap-title">声谱台<i>像调音台一样，把 4 个音源和每一兆大小都摊开。</i></span>
+        <span class="rv-cap-desc">冷灰铝面板 × 信号蓝，左侧是四路音源通道条，中间是数据表，底部是带波形的走带控制台。</span>
+      </div>
+      <div class="rv-cap-right">
+        <div class="rv-tags"><span>专业工具感</span><span>信息密度高</span><span>适合常下无损的老手</span></div>
+        <button class="rv-pick" data-pick="d" type="button"><svg viewBox="0 0 24 24"><path d="M12 20s-7.2-4.4-9-9.1C1.6 7.6 3.8 4.5 7.2 4.5c2 0 3.6 1 4.8 2.6 1.2-1.6 2.8-2.6 4.8-2.6 3.4 0 5.6 3.1 4.2 6.4C19.2 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/></svg>选这个方向</button>
+      </div>
+    </div>
+    <div class="screen-frame">
+      <div class="app app-d" id="appD">
+
+        <div class="dd-titlebar">
+          <div class="dd-tb-left"><i></i><span>SIGNAL DESK</span><em>声轨 2.4</em></div>
+          <div class="dd-tb-center">WORKSPACE 01 — 搜索 / 试听 / 下载</div>
+          <div class="dd-tb-win"><button type="button" aria-label="最小化"><svg class="ic"><use href="#i-minus"/></svg></button><button type="button" aria-label="最大化"><svg class="ic"><use href="#i-max"/></svg></button><button type="button" class="is-close" aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div>
+        </div>
+
+        <div class="dd-toolbar">
+          <div class="dd-brand">
+            <span class="dd-brand-mark">声</span>
+            <div><b>声谱台</b><small>SIGNAL DESK</small></div>
+          </div>
+          <form class="dd-search" onsubmit="return false">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input class="js-query-input" type="text" value="周杰伦" spellcheck="false" autocomplete="off" aria-label="搜索歌曲">
+            <button type="button" class="dd-search-clear" aria-label="清空"><svg class="ic"><use href="#i-close"/></svg></button>
+            <kbd>/</kbd>
+          </form>
+          <div class="dd-tools">
+            <button type="button" class="dd-tool" aria-label="播放队列"><svg class="ic"><use href="#i-queue"/></svg><i>7</i></button>
+            <button type="button" class="dd-tool" aria-label="下载任务"><svg class="ic"><use href="#i-download"/></svg><i class="is-hot">2</i></button>
+            <span class="dd-tool-sep"></span>
+            <button type="button" class="dd-tool-text"><span>词</span>桌面歌词</button>
+            <button type="button" class="dd-tool" aria-label="设置"><svg class="ic"><use href="#i-settings"/></svg></button>
+          </div>
+        </div>
+
+        <div class="dd-workspace">
+          <aside class="dd-sources">
+            <div class="dd-src-head"><span>信号源</span><em>4 / 4 ONLINE</em></div>
+            <div class="dd-channels">
+              <div class="dd-ch">
+                <div class="dd-ch-top"><span>CH 01</span><em>128 ms</em><button type="button" class="dd-toggle is-on" aria-label="开关 咪咕音乐"><i></i></button></div>
+                <div class="dd-ch-mid"><b>咪咕音乐</b><strong>28</strong></div>
+                <div class="dd-ch-bot"><div class="dd-meter"><i style="height:42%"></i><i style="height:72%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:64%"></i><i class="pk" style="height:84%"></i><i style="height:50%"></i><i style="height:68%"></i></div><span>ONLINE</span></div>
+              </div>
+              <div class="dd-ch">
+                <div class="dd-ch-top"><span>CH 02</span><em>96 ms</em><button type="button" class="dd-toggle is-on" aria-label="开关 网易云音乐"><i></i></button></div>
+                <div class="dd-ch-mid"><b>网易云音乐</b><strong>12</strong></div>
+                <div class="dd-ch-bot"><div class="dd-meter"><i style="height:30%"></i><i style="height:48%"></i><i style="height:66%"></i><i style="height:40%"></i><i style="height:58%"></i><i style="height:36%"></i><i class="pk" style="height:54%"></i><i style="height:32%"></i></div><span>ONLINE</span></div>
+              </div>
+              <div class="dd-ch">
+                <div class="dd-ch-top"><span>CH 03</span><em>144 ms</em><button type="button" class="dd-toggle is-on" aria-label="开关 酷我音乐"><i></i></button></div>
+                <div class="dd-ch-mid"><b>酷我音乐</b><strong>21</strong></div>
+                <div class="dd-ch-bot"><div class="dd-meter"><i style="height:56%"></i><i style="height:70%"></i><i style="height:44%"></i><i style="height:82%"></i><i style="height:60%"></i><i style="height:74%"></i><i style="height:46%"></i><i class="pk" style="height:66%"></i></div><span>ONLINE</span></div>
+              </div>
+              <div class="dd-ch">
+                <div class="dd-ch-top"><span>CH 04</span><em>172 ms</em><button type="button" class="dd-toggle is-on" aria-label="开关 QQ音乐"><i></i></button></div>
+                <div class="dd-ch-mid"><b>QQ音乐</b><strong>19</strong></div>
+                <div class="dd-ch-bot"><div class="dd-meter"><i style="height:46%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:64%"></i><i class="pk" style="height:88%"></i><i style="height:58%"></i><i style="height:42%"></i><i style="height:50%"></i></div><span>ONLINE</span></div>
+              </div>
+            </div>
+
+            <div class="dd-recent">
+              <div class="dd-sec-head"><span>最近检索</span><button type="button">全部 <svg class="ic"><use href="#i-chev"/></svg></button></div>
+              <button type="button" class="dd-recent-item is-on"><span>周杰伦</span><em>86</em><svg class="ic"><use href="#i-chev"/></svg></button>
+              <button type="button" class="dd-recent-item"><span>坂本龙一</span><em>42</em><svg class="ic"><use href="#i-chev"/></svg></button>
+              <button type="button" class="dd-recent-item"><span>伍佰 &amp; China Blue</span><em>57</em><svg class="ic"><use href="#i-chev"/></svg></button>
+            </div>
+
+            <div class="dd-src-foot">
+              <div class="dd-foot-row"><span>桌面歌词</span><button type="button" class="dd-toggle is-on" aria-label="桌面歌词"><i></i></button></div>
+              <div class="dd-foot-row"><span>本地缓存</span><em>1.2 GB / 8 GB</em></div>
+              <div class="dd-foot-row"><span>下载目录</span><em>D:\Music\声轨</em></div>
+              <div class="dd-foot-note"><i></i>所有源同步于刚刚</div>
+            </div>
+          </aside>
+
+          <section class="dd-results">
+            <div class="dd-res-head">
+              <div class="dd-res-title"><h1>搜索结果</h1><span>/</span><b class="js-query">周杰伦</b></div>
+              <div class="dd-res-meta">
+                <span><i></i>86 条 <em>·</em> 4 源 <em>·</em> 0.72 s</span>
+                <button type="button" class="dd-playall js-playall"><svg class="ic"><use href="#i-play"/></svg>播放全部</button>
+              </div>
+            </div>
+
+            <div class="dd-cols"><span>#</span><span>歌曲 / 艺人</span><span>专辑</span><span>来源</span><span>音质</span><span>时长</span><span>大小</span><span></span></div>
+
+            <div class="dd-rows">
+              <button type="button" class="dd-row is-playing" data-track="qingtian" data-title="晴天" data-artist="周杰伦" data-album="叶惠美" data-cover="assets/covers/qingtian.jpg" data-source="咪咕音乐" data-quality="FLAC · 30.4 MB" data-badge="SQ" data-duration="04:29" data-elapsed="01:42">
+                <span class="dd-no"><i>01</i><span class="dd-eq"><i></i><i></i><i></i></span></span>
+                <span class="dd-song"><img src="assets/covers/qingtian.jpg" alt=""><span><b>晴天</b><small>周杰伦</small></span></span>
+                <span class="dd-album">叶惠美</span>
+                <span class="dd-src"><i class="s1"></i>咪咕音乐</span>
+                <span class="dd-qual"><b>FLAC</b><em>SQ</em></span>
+                <span class="dd-time">04:29</span>
+                <span class="dd-size">30.4 MB</span>
+                <span class="dd-act"><svg class="ic"><use href="#i-download"/></svg></span>
+              </button>
+              <button type="button" class="dd-row" data-track="qilixiang" data-title="七里香" data-artist="周杰伦" data-album="七里香" data-cover="assets/covers/qilixiang.jpg" data-source="酷我音乐" data-quality="FLAC · 34.1 MB" data-badge="SQ" data-duration="04:59" data-elapsed="02:06">
+                <span class="dd-no"><i>02</i><span class="dd-eq"><i></i><i></i><i></i></span></span>
+                <span class="dd-song"><img src="assets/covers/qilixiang.jpg" alt=""><span><b>七里香</b><small>周杰伦</small></span></span>
+                <span class="dd-album">七里香</span>
+                <span class="dd-src"><i class="s3"></i>酷我音乐</span>
+                <span class="dd-qual"><b>FLAC</b><em>SQ</em></span>
+                <span class="dd-time">04:59</span>
+                <span class="dd-size">34.1 MB</span>
+                <span class="dd-act"><svg class="ic"><use href="#i-download"/></svg></span>
+              </button>
+              <button type="button" class="dd-row" data-track="yequ" data-title="夜曲" data-artist="周杰伦" data-album="十一月的萧邦" data-cover="assets/covers/yequ.jpg" data-source="QQ音乐" data-quality="FLAC · 26.8 MB" data-badge="SQ" data-duration="03:46" data-elapsed="01:20">
+                <span class="dd-no"><i>03</i><span class="dd-eq"><i></i><i></i><i></i></span></span>
+                <span class="dd-song"><img src="assets/covers/yequ.jpg" alt=""><span><b>夜曲</b><small>周杰伦</small></span></span>
+                <span class="dd-album">十一月的萧邦</span>
+                <span class="dd-src"><i class="s4"></i>QQ音乐</span>
+                <span class="dd-qual"><b>FLAC</b><em>SQ</em></span>
+                <span class="dd-time">03:46</span>
+                <span class="dd-size">26.8 MB</span>
+                <span class="dd-act"><svg class="ic"><use href="#i-download"/></svg></span>
+              </button>
+              <button type="button" class="dd-row" data-track="daoxiang" data-title="稻香" data-artist="周杰伦" data-album="魔杰座" data-cover="assets/covers/daoxiang.jpg" data-source="咪咕音乐" data-quality="FLAC · 26.3 MB" data-badge="SQ" data-duration="03:43" data-elapsed="00:58">
+                <span class="dd-no"><i>04</i><span class="dd-eq"><i></i><i></i><i></i></span></span>
+                <span class="dd-song"><img src="assets/covers/daoxiang.jpg" alt=""><span><b>稻香</b><small>周杰伦</small></span></span>
+                <span class="dd-album">魔杰座</span>
+                <span class="dd-src"><i class="s1"></i>咪咕音乐</span>
+                <span class="dd-qual"><b>FLAC</b><em>SQ</em></span>
+                <span class="dd-time">03:43</span>
+                <span class="dd-size">26.3 MB</span>
+                <span class="dd-act"><svg class="ic"><use href="#i-download"/></svg></span>
+              </button>
+              <button type="button" class="dd-row" data-track="secret" data-title="不能说的秘密" data-artist="周杰伦" data-album="不能说的秘密 电影原声带" data-cover="assets/covers/secret.jpg" data-source="酷我音乐" data-quality="FLAC · 33.6 MB" data-badge="SQ" data-duration="04:50" data-elapsed="01:35">
+                <span class="dd-no"><i>05</i><span class="dd-eq"><i></i><i></i><i></i></span></span>
+                <span class="dd-song"><img src="assets/covers/secret.jpg" alt=""><span><b>不能说的秘密</b><small>周杰伦</small></span></span>
+                <span class="dd-album">不能说的秘密 电影原声带</span>
+                <span class="dd-src"><i class="s3"></i>酷我音乐</span>
+                <span class="dd-qual"><b>FLAC</b><em>SQ</em></span>
+                <span class="dd-time">04:50</span>
+                <span class="dd-size">33.6 MB</span>
+                <span class="dd-act"><svg class="ic"><use href="#i-download"/></svg></span>
+              </button>
+              <button type="button" class="dd-row" data-track="qinghuaci" data-title="青花瓷" data-artist="周杰伦" data-album="我很忙" data-cover="assets/covers/qinghuaci.jpg" data-source="QQ音乐" data-quality="FLAC · 27.9 MB" data-badge="SQ" data-duration="03:59" data-elapsed="01:12">
+                <span class="dd-no"><i>06</i><span class="dd-eq"><i></i><i></i><i></i></span></span>
+                <span class="dd-song"><img src="assets/covers/qinghuaci.jpg" alt=""><span><b>青花瓷</b><small>周杰伦</small></span></span>
+                <span class="dd-album">我很忙</span>
+                <span class="dd-src"><i class="s4"></i>QQ音乐</span>
+                <span class="dd-qual"><b>FLAC</b><em>SQ</em></span>
+                <span class="dd-time">03:59</span>
+                <span class="dd-size">27.9 MB</span>
+                <span class="dd-act"><svg class="ic"><use href="#i-download"/></svg></span>
+              </button>
+              <button type="button" class="dd-row" data-track="jiandanai" data-title="简单爱" data-artist="周杰伦" data-album="范特西" data-cover="assets/covers/jiandanai.jpg" data-source="咪咕音乐" data-quality="FLAC · 31.2 MB" data-badge="SQ" data-duration="04:31" data-elapsed="02:14">
+                <span class="dd-no"><i>07</i><span class="dd-eq"><i></i><i></i><i></i></span></span>
+                <span class="dd-song"><img src="assets/covers/jiandanai.jpg" alt=""><span><b>简单爱</b><small>周杰伦</small></span></span>
+                <span class="dd-album">范特西</span>
+                <span class="dd-src"><i class="s1"></i>咪咕音乐</span>
+                <span class="dd-qual"><b>FLAC</b><em>SQ</em></span>
+                <span class="dd-time">04:31</span>
+                <span class="dd-size">31.2 MB</span>
+                <span class="dd-act"><svg class="ic"><use href="#i-download"/></svg></span>
+              </button>
+              <button type="button" class="dd-row" data-track="gaobai" data-title="告白气球" data-artist="周杰伦" data-album="周杰伦的床边故事" data-cover="assets/covers/gaobai.jpg" data-source="网易云音乐" data-quality="MP3 · 8.6 MB" data-badge="HQ" data-duration="03:35" data-elapsed="01:03">
+                <span class="dd-no"><i>08</i><span class="dd-eq"><i></i><i></i><i></i></span></span>
+                <span class="dd-song"><img src="assets/covers/gaobai.jpg" alt=""><span><b>告白气球</b><small>周杰伦</small></span></span>
+                <span class="dd-album">周杰伦的床边故事</span>
+                <span class="dd-src"><i class="s2"></i>网易云音乐</span>
+                <span class="dd-qual is-hq"><b>MP3</b><em>HQ</em></span>
+                <span class="dd-time">03:35</span>
+                <span class="dd-size">8.6 MB</span>
+                <span class="dd-act"><svg class="ic"><use href="#i-download"/></svg></span>
+              </button>
+              <button type="button" class="dd-row" data-track="yiluxiangbei" data-title="一路向北" data-artist="周杰伦" data-album="J III MP3 Player" data-cover="assets/covers/yiluxiangbei.jpg" data-source="酷我音乐" data-quality="FLAC · 33.1 MB" data-badge="SQ" data-duration="04:55" data-elapsed="01:48">
+                <span class="dd-no"><i>09</i><span class="dd-eq"><i></i><i></i><i></i></span></span>
+                <span class="dd-song"><img src="assets/covers/yiluxiangbei.jpg" alt=""><span><b>一路向北</b><small>周杰伦</small></span></span>
+                <span class="dd-album">J III MP3 Player</span>
+                <span class="dd-src"><i class="s3"></i>酷我音乐</span>
+                <span class="dd-qual"><b>FLAC</b><em>SQ</em></span>
+                <span class="dd-time">04:55</span>
+                <span class="dd-size">33.1 MB</span>
+                <span class="dd-act"><svg class="ic"><use href="#i-download"/></svg></span>
+              </button>
+              <button type="button" class="dd-row" data-track="qingtian-live" data-title="晴天 (Live)" data-artist="周杰伦" data-album="2004 无与伦比演唱会" data-cover="assets/covers/qingtian.jpg" data-source="咪咕音乐" data-quality="FLAC · 29.1 MB" data-badge="SQ" data-duration="04:15" data-elapsed="01:22">
+                <span class="dd-no"><i>10</i><span class="dd-eq"><i></i><i></i><i></i></span></span>
+                <span class="dd-song"><img src="assets/covers/qingtian.jpg" alt=""><span><b>晴天 (Live)</b><small>周杰伦</small></span></span>
+                <span class="dd-album">2004 无与伦比演唱会</span>
+                <span class="dd-src"><i class="s1"></i>咪咕音乐</span>
+                <span class="dd-qual"><b>FLAC</b><em>SQ</em></span>
+                <span class="dd-time">04:15</span>
+                <span class="dd-size">29.1 MB</span>
+                <span class="dd-act"><svg class="ic"><use href="#i-download"/></svg></span>
+              </button>
+            </div>
+
+            <div class="dd-res-foot">
+              <span>显示 1—10 / 86 首</span>
+              <span><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 试听 <kbd>/</kbd> 搜索</span>
+              <em><i></i>SYNC 100%</em>
+            </div>
+          </section>
+
+          <aside class="dd-inspector">
+            <div class="dd-monitor">
+              <div class="dd-mon-head"><span>MONITOR · 现在播放</span><em><i></i>LIVE</em></div>
+              <div class="dd-mon-main">
+                <div class="dd-mon-cover"><img class="js-cover" src="assets/covers/qingtian.jpg" alt="晴天封面"><span>SQ</span></div>
+                <div class="dd-mon-info">
+                  <h2 class="js-title">晴天</h2>
+                  <p><span class="js-artist">周杰伦</span> · <span class="js-album">叶惠美</span></p>
+                  <div class="dd-mon-tags"><span class="js-badge">FLAC</span><span class="js-quality">30.4 MB</span><span class="js-source">咪咕音乐</span></div>
+                </div>
+              </div>
+              <div class="dd-scope">
+                <div class="dd-scope-grid"></div>
+                <div class="dd-scope-bars" data-wave="62"></div>
+                <div class="dd-scope-line"></div>
+              </div>
+              <div class="dd-mon-progress">
+                <div class="dd-mini-bar"><i class="js-progress" style="width:38%"></i><b class="js-knob" style="left:38%"></b></div>
+                <div class="dd-mon-times"><span class="js-cur">01:42</span><span>STEREO · 44.1 kHz</span><span class="js-dur">04:29</span></div>
+              </div>
+            </div>
+
+            <div class="dd-card dd-downloads">
+              <div class="dd-card-head"><span>下载任务</span><em>2 进行中 / 1 完成</em></div>
+              <div class="dd-dl">
+                <img src="assets/covers/qingtian.jpg" alt="">
+                <div class="dd-dl-body">
+                  <div class="dd-dl-top"><b>晴天</b><span>FLAC · 已完成</span></div>
+                  <div class="dd-dl-bar"><i style="width:100%"></i></div>
+                  <small>30.4 MB · 已存到 D:\Music\声轨</small>
+                </div>
+                <span class="dd-dl-ok"><svg class="ic"><use href="#i-check"/></svg></span>
+              </div>
+              <div class="dd-dl">
+                <img src="assets/covers/qilixiang.jpg" alt="">
+                <div class="dd-dl-body">
+                  <div class="dd-dl-top"><b>七里香</b><span>FLAC · 68%</span></div>
+                  <div class="dd-dl-bar"><i style="width:68%"></i></div>
+                  <small>23.2 / 34.1 MB · 4.8 MB/s</small>
+                </div>
+                <button type="button" class="dd-dl-x" aria-label="取消下载"><svg class="ic"><use href="#i-close"/></svg></button>
+              </div>
+              <div class="dd-dl">
+                <img src="assets/covers/yequ.jpg" alt="">
+                <div class="dd-dl-body">
+                  <div class="dd-dl-top"><b>夜曲</b><span>排队中</span></div>
+                  <div class="dd-dl-bar"><i style="width:0%"></i></div>
+                  <small>FLAC · 26.8 MB · 等待前一首完成</small>
+                </div>
+                <button type="button" class="dd-dl-x" aria-label="取消下载"><svg class="ic"><use href="#i-close"/></svg></button>
+              </div>
+            </div>
+
+            <div class="dd-card dd-next">
+              <div class="dd-card-head"><span>接下来播放</span><button type="button">队列 7 <svg class="ic"><use href="#i-chev"/></svg></button></div>
+              <button type="button" class="dd-next-row"><em>02</em><img src="assets/covers/qilixiang.jpg" alt=""><span><b>七里香</b><small>周杰伦 · 04:59</small></span><i>FLAC</i></button>
+              <button type="button" class="dd-next-row"><em>03</em><img src="assets/covers/yequ.jpg" alt=""><span><b>夜曲</b><small>周杰伦 · 03:46</small></span><i>FLAC</i></button>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="dd-deck">
+          <div class="dd-deck-np">
+            <img class="js-cover dd-deck-cover" src="assets/covers/qingtian.jpg" alt="晴天封面">
+            <div class="dd-deck-txt">
+              <div class="dd-deck-t"><b class="js-title">晴天</b><span>FLAC</span></div>
+              <p><span class="js-artist">周杰伦</span> · <span class="js-album">叶惠美</span> <i>·</i> <span class="js-source">咪咕音乐</span></p>
+            </div>
+            <button type="button" class="dd-deck-heart" aria-label="喜欢"><svg class="ic"><use href="#i-heart"/></svg></button>
+          </div>
+
+          <div class="dd-deck-center">
+            <div class="dd-deck-ctl">
+              <button type="button" class="dd-dctl" aria-label="随机播放"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+              <button type="button" class="dd-dctl" aria-label="上一首"><svg class="ic"><use href="#i-prev"/></svg></button>
+              <button type="button" class="dd-dctl-play js-play" aria-label="播放或暂停"><svg class="ic ic-play"><use href="#i-play"/></svg><svg class="ic ic-pause"><use href="#i-pause"/></svg></button>
+              <button type="button" class="dd-dctl" aria-label="下一首"><svg class="ic"><use href="#i-next"/></svg></button>
+              <button type="button" class="dd-dctl is-on" aria-label="循环播放"><svg class="ic"><use href="#i-repeat"/></svg></button>
+            </div>
+            <div class="dd-deck-prog">
+              <span class="js-cur">01:42</span>
+              <div class="dd-wave" data-wave="38" style="--p:38%"><div class="dd-wave-base"></div><div class="dd-wave-fill"></div></div>
+              <span class="js-dur">04:29</span>
+            </div>
+          </div>
+
+          <div class="dd-deck-right">
+            <button type="button" class="dd-dctl" aria-label="音量"><svg class="ic"><use href="#i-volume"/></svg></button>
+            <div class="dd-vol"><i style="width:68%"></i><b style="left:68%"></b></div>
+            <span class="dd-deck-sep"></span>
+            <button type="button" class="dd-chipbtn"><span>词</span>歌词</button>
+            <button type="button" class="dd-chipbtn"><svg class="ic"><use href="#i-queue"/></svg>队列</button>
+            <button type="button" class="dd-export"><svg class="ic"><use href="#i-download"/></svg>另存为</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<!-- ============ 四款并排总览 ============ -->
+<section class="overview" id="overview" aria-label="四款 UI 并排总览">
+  <div class="ov-head">
+    <div>
+      <h2>四款方向，一眼对比</h2>
+      <p>点任意一张卡片进入单款细看。四款共用同一套功能：跨源搜索、无损试听、下载、队列与历史。</p>
+    </div>
+    <button class="rv-link" id="overviewClose" type="button"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>回到单款细看</span></button>
+  </div>
+  <div class="ov-grid" id="ovGrid"></div>
+</section>
+
+<div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

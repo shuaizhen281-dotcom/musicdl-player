@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!-- HTTPS everywhere by default; these provider/CDN hosts still hand out http:// media URLs. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">migu.cn</domain>
+        <domain includeSubdomains="true">kuwo.cn</domain>
+        <domain includeSubdomains="true">126.net</domain>
+        <domain includeSubdomains="true">163.com</domain>
+        <domain includeSubdomains="true">qq.com</domain>
+        <domain includeSubdomains="true">gtimg.cn</domain>
+        <domain includeSubdomains="true">haitangw.net</domain>
+        <domain includeSubdomains="true">nxinxz.com</domain>
+        <domain includeSubdomains="true">xcloudv.top</domain>
+        <domain includeSubdomains="true">hk0.cc</domain>
+        <domain includeSubdomains="true">vkeys.cn</domain>
+        <domain includeSubdomains="true">xunhuisi.store</domain>
+        <domain includeSubdomains="true">cyapi.top</domain>
+        <domain includeSubdomains="true">bbroot.com</domain>
+        <domain includeSubdomains="true">gdstudio.xyz</domain>
+    </domain-config>
+</network-security-config>

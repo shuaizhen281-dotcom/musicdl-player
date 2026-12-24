@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs & local builds
+*.log
+build/
+dist/
+downloads/
+musicdl_outputs/
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/**/build/
+*.iml
+.idea/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp

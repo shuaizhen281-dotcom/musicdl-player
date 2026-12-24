@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- soft mint backdrop -->
+    <path
+        android:fillColor="#DCF3EA"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- four waveform bars in fresh mint / teal / coral tones -->
+    <path
+        android:fillColor="#0D9A93"
+        android:pathData="M38,46h6a3,3 0 0 1 3,3v16a3,3 0 0 1 -3,3h-6a3,3 0 0 1 -3,-3v-16a3,3 0 0 1 3,-3z" />
+    <path
+        android:fillColor="#0A8068"
+        android:pathData="M49,36h6a3,3 0 0 1 3,3v30a3,3 0 0 1 -3,3h-6a3,3 0 0 1 -3,-3v-30a3,3 0 0 1 3,-3z" />
+    <path
+        android:fillColor="#10A882"
+        android:pathData="M60,41h6a3,3 0 0 1 3,3v22a3,3 0 0 1 -3,3h-6a3,3 0 0 1 -3,-3v-22a3,3 0 0 1 3,-3z" />
+    <path
+        android:fillColor="#E86F55"
+        android:pathData="M71,52h6a3,3 0 0 1 3,3v8a3,3 0 0 1 -3,3h-6a3,3 0 0 1 -3,-3v-8a3,3 0 0 1 3,-3z" />
+    <!-- baseline -->
+    <path
+        android:fillColor="#0A8068"
+        android:pathData="M30,72h48a1.5,1.5 0 0 1 0,3h-48a1.5,1.5 0 0 1 0,-3z" />
+</vector>

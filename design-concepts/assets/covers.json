@@ -1,0 +1,142 @@
+{
+ "qingtian": {
+  "title": "晴天",
+  "artist": "周杰伦",
+  "album": "叶惠美",
+  "album_mid": "000MkMni19ClKG",
+  "duration": 269,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000000MkMni19ClKG.jpg",
+  "file": "covers/qingtian.jpg",
+  "bytes": 81427
+ },
+ "qilixiang": {
+  "title": "七里香",
+  "artist": "周杰伦",
+  "album": "七里香",
+  "album_mid": "003DFRzD192KKD",
+  "duration": 299,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000003DFRzD192KKD.jpg",
+  "file": "covers/qilixiang.jpg",
+  "bytes": 93191
+ },
+ "yequ": {
+  "title": "夜曲",
+  "artist": "周杰伦",
+  "album": "十一月的萧邦",
+  "album_mid": "0024bjiL2aocxT",
+  "duration": 226,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M0000024bjiL2aocxT.jpg",
+  "file": "covers/yequ.jpg",
+  "bytes": 46582
+ },
+ "daoxiang": {
+  "title": "稻香",
+  "artist": "周杰伦",
+  "album": "魔杰座",
+  "album_mid": "002Neh8l0uciQZ",
+  "duration": 223,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002Neh8l0uciQZ.jpg",
+  "file": "covers/daoxiang.jpg",
+  "bytes": 78888
+ },
+ "secret": {
+  "title": "不能说的秘密",
+  "artist": "周杰伦",
+  "album": "不能说的秘密 电影原声带",
+  "album_mid": "001UP7mW458ipG",
+  "duration": 296,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000001UP7mW458ipG.jpg",
+  "file": "covers/secret.jpg",
+  "bytes": 69977
+ },
+ "qinghuaci": {
+  "title": "青花瓷",
+  "artist": "周杰伦",
+  "album": "我很忙",
+  "album_mid": "002eFUFm2XYZ7z",
+  "duration": 239,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002eFUFm2XYZ7z.jpg",
+  "file": "covers/qinghuaci.jpg",
+  "bytes": 78446
+ },
+ "gaobai": {
+  "title": "告白气球",
+  "artist": "周杰伦",
+  "album": "周杰伦的床边故事",
+  "album_mid": "003RMaRI1iFoYd",
+  "duration": 215,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000003RMaRI1iFoYd.jpg",
+  "file": "covers/gaobai.jpg",
+  "bytes": 156376
+ },
+ "jiandanai": {
+  "title": "简单爱",
+  "artist": "周杰伦",
+  "album": "范特西",
+  "album_mid": "000I5jJB3blWeN",
+  "duration": 270,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000000I5jJB3blWeN.jpg",
+  "file": "covers/jiandanai.jpg",
+  "bytes": 59960
+ },
+ "yiluxiangbei": {
+  "title": "一路向北",
+  "artist": "周杰伦",
+  "album": "J III MP3 Player",
+  "album_mid": "002MAeob3zLXwZ",
+  "duration": 294,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002MAeob3zLXwZ.jpg",
+  "file": "covers/yiluxiangbei.jpg",
+  "bytes": 59412
+ },
+ "huahai": {
+  "title": "花海",
+  "artist": "周杰伦",
+  "album": "魔杰座",
+  "album_mid": "002Neh8l0uciQZ",
+  "duration": 264,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002Neh8l0uciQZ.jpg",
+  "file": "covers/huahai.jpg",
+  "bytes": 78888
+ },
+ "caihong": {
+  "title": "彩虹",
+  "artist": "周杰伦",
+  "album": "我很忙",
+  "album_mid": "002eFUFm2XYZ7z",
+  "duration": 263,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002eFUFm2XYZ7z.jpg",
+  "file": "covers/caihong.jpg",
+  "bytes": 78446
+ },
+ "lantingxu": {
+  "title": "兰亭序",
+  "artist": "周杰伦",
+  "album": "魔杰座",
+  "album_mid": "002Neh8l0uciQZ",
+  "duration": 253,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002Neh8l0uciQZ.jpg",
+  "file": "covers/lantingxu.jpg",
+  "bytes": 78888
+ },
+ "geiwo": {
+  "title": "给我一首歌的时间",
+  "artist": "周杰伦",
+  "album": "魔杰座",
+  "album_mid": "002Neh8l0uciQZ",
+  "duration": 253,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002Neh8l0uciQZ.jpg",
+  "file": "covers/geiwo.jpg",
+  "bytes": 78888
+ },
+ "pugongying": {
+  "title": "蒲公英的约定",
+  "artist": "周杰伦",
+  "album": "我很忙",
+  "album_mid": "002eFUFm2XYZ7z",
+  "duration": 247,
+  "pic_url": "https://y.gtimg.cn/music/photo_new/T002R500x500M000002eFUFm2XYZ7z.jpg",
+  "file": "covers/pugongying.jpg",
+  "bytes": 78446
+ }
+}

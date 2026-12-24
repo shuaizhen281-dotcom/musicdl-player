@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>声轨 · 迷你播放器</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#f7f2ec;
+    --ink-2:rgba(247,242,236,.56);
+    --ink-3:rgba(247,242,236,.34);
+    --gold:#f3d6a2;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  html,body{height:100%;background:#1b1613;overflow:hidden;
+    font-family:"SF Pro Text",-apple-system,"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;
+    color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none;cursor:default}
+  button{-webkit-appearance:none;appearance:none;border:0;background:transparent;color:inherit;cursor:pointer;
+    display:grid;place-items:center;font-family:inherit;outline:none}
+  button:focus-visible{box-shadow:0 0 0 2px rgba(243,214,162,.75)}
+
+  /* frosted dark material filling the whole (DWM-rounded) window, like the macOS mini player */
+  .card{
+    position:absolute;inset:0;border-radius:12px;overflow:hidden;
+    background:linear-gradient(180deg,#3a312b 0%,#241e1a 52%,#1a1613 100%);
+    border:1px solid rgba(255,255,255,.11);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(0,0,0,.25);
+    display:flex;flex-direction:column;padding:12px 15px 0 14px;
+  }
+
+  .row{display:flex;align-items:center;gap:11px;height:54px;flex:0 0 auto}
+  .cover{width:50px;height:50px;border-radius:13px;flex:0 0 auto;overflow:hidden;
+    background:linear-gradient(140deg,#463a33,#241d19);display:grid;place-items:center;
+    color:var(--ink-3);font-size:19px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 5px 12px rgba(0,0,0,.34)}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .meta{flex:1 1 auto;min-width:0}
+  .name{font-size:14px;font-weight:600;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+  .sub{font-size:11.5px;color:var(--ink-2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+
+  .ctrl{display:flex;align-items:center;gap:1px;flex:0 0 auto}
+  .t{width:31px;height:31px;border-radius:50%;color:rgba(247,242,236,.86);transition:background .15s,color .15s,transform .12s}
+  .t:hover{background:rgba(255,255,255,.09);color:#fff}
+  .t:active{transform:scale(.92)}
+  .play{width:38px;height:38px;border-radius:50%;background:#f5efe7;color:#1a1512;margin:0 2px;
+    box-shadow:0 3px 10px rgba(0,0,0,.34);transition:transform .16s var(--ease),background .15s}
+  .play:hover{background:#fff;transform:scale(1.05)}
+  .play:active{transform:scale(.95)}
+
+  .sep{width:1px;height:22px;background:rgba(255,255,255,.12);flex:0 0 auto;margin:0 6px 0 7px}
+  .tools{display:flex;align-items:center;gap:1px;flex:0 0 auto}
+  .tool{width:31px;height:31px;border-radius:50%;color:rgba(247,242,236,.52);transition:background .15s,color .15s,transform .12s}
+  .tool:hover{background:rgba(255,255,255,.09);color:#fff}
+  .tool:active{transform:scale(.92)}
+  #pin.on{color:var(--gold)}
+  #pin .pin-fill{display:none}
+  #pin.on .pin-line{display:none}
+  #pin.on .pin-fill{display:block}
+
+  .lyric-wrap{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden;
+    padding:0 6px 9px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%)}
+  .lyric-txt{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    font-size:13px;font-weight:500;letter-spacing:.035em;color:var(--gold);
+    text-shadow:0 1px 8px rgba(0,0,0,.45);
+    transition:transform .28s var(--ease),opacity .2s ease}
+  .lyric-txt.dim{color:var(--ink-3);font-weight:400;letter-spacing:.02em}
+  .lyric-txt.out{opacity:0;transform:translateY(-7px)}
+  .lyric-txt.in{transition:none !important;opacity:0;transform:translateY(7px)}
+
+  .prog{position:absolute;left:20px;right:20px;bottom:8px;height:2px;border-radius:2px;background:rgba(255,255,255,.10);overflow:hidden}
+  .prog i{display:block;height:100%;width:0;border-radius:2px;background:linear-gradient(90deg,#f6d7a4,#e9b872);transition:width .25s linear}
+
+  /* 登场：主窗口淡出时，内容从右下角轻轻托起；收起时反向缩回 */
+  .row,.lyric-wrap,.prog{transition:opacity .4s var(--ease),transform .46s var(--ease)}
+  .lyric-wrap{transition-delay:.045s}
+  .prog{transition:opacity .34s ease .09s,transform .46s var(--ease) .09s}
+  body.pre .row{opacity:0;transform:translateY(8px) scale(.97);transform-origin:left center}
+  body.pre .lyric-wrap{opacity:0;transform:translateY(8px)}
+  body.pre .prog{opacity:0;transform:scaleX(.72);transform-origin:left center}
+  body.leaving .row{opacity:0;transform:translateY(6px) scale(.95);transform-origin:right center;transition-duration:.16s;transition-delay:0s}
+  body.leaving .lyric-wrap{opacity:0;transform:translateY(6px);transition-duration:.14s;transition-delay:0s}
+  body.leaving .prog{opacity:0;transition-duration:.12s;transition-delay:0s}
+  body.leaving button{pointer-events:none}
+  @media (prefers-reduced-motion:reduce){
+    .row,.lyric-wrap,.prog{transition-duration:.001ms !important;transition-delay:0s !important}
+  }
+</style>
+</head>
+<body class="pre">
+<div class="card" id="card">
+  <div class="row">
+    <div class="cover" id="cover">♪</div>
+    <div class="meta">
+      <div class="name" id="name">未在播放</div>
+      <div class="sub" id="sub">选一首歌开始</div>
+    </div>
+    <div class="ctrl">
+      <button class="t" id="prev" title="上一首" aria-label="上一首">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 5.5v13M19 5.5L9.2 12 19 18.5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="play" id="play" title="播放 / 暂停" aria-label="播放或暂停">
+        <svg class="i-play" viewBox="0 0 24 24" width="17" height="17"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" width="17" height="17" style="display:none"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>
+      </button>
+      <button class="t" id="next" title="下一首" aria-label="下一首">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M17 5.5v13M5 5.5L14.8 12 5 18.5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="sep"></div>
+    <div class="tools">
+      <button class="tool on" id="pin" title="已置顶 · 点击取消" aria-label="窗口置顶" aria-pressed="true">
+        <svg class="pin-line" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 4.2h5.6M10 4.2l.6 5.6-3 3h8.8l-3-3 .6-5.6M12 12.8V20"/></svg>
+        <svg class="pin-fill" viewBox="0 0 24 24" width="17" height="17"><path d="M8.1 3.4h7.8l-.9 6.1 3.2 3.2v1.6H13v5.2L12 21.2l-1-1.7v-5.2H5.8v-1.6L9 9.5z" fill="currentColor"/></svg>
+      </button>
+      <button class="tool" id="expand" title="展开播放器" aria-label="展开播放器">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5H4.5V9M4.5 4.5L10.5 10.5M15 19.5h4.5V15M19.5 19.5l-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="lyric-wrap">
+    <span class="lyric-txt dim" id="lyricTxt">歌词会在这里滚动</span>
+  </div>
+  <div class="prog"><i id="progFill"></i></div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const EASE = 'cubic-bezier(.22,.61,.36,1)';
+
+let token = '', lines = [], lyricReady = false, lyricLoading = false;
+let hasState = false, playing = false, basePos = 0, baseAt = 0, duration = 0;
+let pinned = true, lastLyric = null, lastTokenShown = '';
+let curCoverToken = '';
+
+function cmd(c) {
+  fetch('/api/player/command', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cmd: c }) }).catch(() => { });
+}
+
+function parseLRC(text) {
+  if (!text) return [];
+  const out = [];
+  for (const line of String(text).split('\n')) {
+    const times = [...line.matchAll(/\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g)];
+    const content = line.replace(/\[[^\]]*\]/g, '').trim();
+    if (!content) continue;
+    for (const m of times) {
+      out.push({ t: (+m[1]) * 60 + (+m[2]) + (m[3] ? +('0.' + m[3]) : 0), text: content });
+    }
+  }
+  return out.sort((a, b) => a.t - b.t);
+}
+function primary(t) { return String(t || '').split('\n')[0].trim(); }
+
+function setLyric(text, dim) {
+  if (text === lastLyric) return;
+  lastLyric = text;
+  const el = $('#lyricTxt');
+  el.classList.add('out');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => {
+    el.textContent = text;
+    el.classList.toggle('dim', !!dim);
+    el.classList.remove('out');
+    el.classList.add('in');
+    void el.offsetWidth;
+    requestAnimationFrame(() => el.classList.remove('in'));
+  }, 170);
+}
+
+async function loadLyric(tok) {
+  lines = []; lyricReady = false; lyricLoading = !!tok;
+  setLyric('正在载入歌词…', true);
+  if (!tok) return;
+  try {
+    const res = await fetch('/api/lyric/' + encodeURIComponent(tok));
+    const data = await res.json();
+    if (token !== tok) return;
+    lines = parseLRC(data.lyric || '');
+  } catch (e) { lines = []; }
+  if (token !== tok) return;
+  lyricReady = true; lyricLoading = false;
+  tick(true);
+}
+
+function paintCover(s) {
+  const cov = $('#cover');
+  if (s.has_cover && s.token !== curCoverToken) {
+    curCoverToken = s.token;
+    const img = new Image();
+    img.onload = () => { cov.innerHTML = ''; cov.appendChild(img); };
+    img.onerror = () => { cov.textContent = '♪'; };
+    img.src = '/api/cover/' + encodeURIComponent(s.token);
+  } else if (!s.has_cover) {
+    curCoverToken = '';
+    cov.textContent = '♪';
+  }
+}
+
+function paintPlay() {
+  $('.i-play').style.display = playing ? 'none' : 'block';
+  $('.i-pause').style.display = playing ? 'block' : 'none';
+}
+
+function paintIdle() {
+  $('#name').textContent = '未在播放';
+  $('#sub').textContent = '选一首歌开始';
+  $('#cover').textContent = '♪'; curCoverToken = '';
+  $('#progFill').style.width = '0%';
+  playing = false; paintPlay();
+  setLyric('歌词会在这里滚动', true);
+}
+
+function applyState(s) {
+  if (!s || typeof s !== 'object') return;
+  if (!s.token) { hasState = false; token = ''; lines = []; lyricReady = false; paintIdle(); return; }
+  hasState = true;
+  if (s.token !== token) {
+    token = s.token;
+    paintCover(s);
+    loadLyric(token);
+  }
+  const title = s.title || '未知曲目', artist = s.artist || '未知艺人';
+  if ($('#name').textContent !== title) $('#name').textContent = title;
+  if ($('#sub').textContent !== artist) $('#sub').textContent = artist;
+  playing = !!s.playing; paintPlay();
+  basePos = s.position || 0; baseAt = performance.now(); duration = s.duration || 0;
+  tick(true);
+}
+
+function nowPlaying() {
+  const extra = playing ? (performance.now() - baseAt) / 1000 : 0;
+  const d = duration || 0;
+  return Math.max(0, d ? Math.min(d, basePos + extra) : basePos + extra);
+}
+
+function tick(fromState) {
+  if (!hasState) return;
+  const t = nowPlaying();
+  const d = duration || 0;
+  const p = d ? Math.min(1, t / d) : 0;
+  $('#progFill').style.width = (p * 100) + '%';
+  if (!lyricReady) {
+    if (!lyricLoading) setLyric('纯音乐 · 暂无歌词', true);
+    return;
+  }
+  if (!lines.length) { setLyric('纯音乐 · 暂无歌词', true); return; }
+  let idx = -1;
+  for (let i = 0; i < lines.length; i++) { if (lines[i].t <= t + 0.15) idx = i; else break; }
+  if (idx < 0) { setLyric('♪', true); return; }
+  setLyric(primary(lines[idx].text), false);
+}
+
+function paintPin() {
+  const b = $('#pin');
+  b.classList.toggle('on', pinned);
+  b.title = pinned ? '已置顶 · 点击取消置顶' : '置顶窗口';
+  b.setAttribute('aria-pressed', pinned ? 'true' : 'false');
+}
+
+async function togglePin() {
+  try {
+    const r = await fetch('/api/window/mini_pin', { method: 'POST' });
+    const d = await r.json().catch(() => ({}));
+    pinned = d.pinned !== undefined ? !!d.pinned : !pinned;
+  } catch (e) { pinned = !pinned; }
+  paintPin();
+}
+
+async function pull() {
+  try { applyState(await fetch('/api/player/state').then(r => r.json())); } catch (e) { }
+}
+
+$('#prev').onclick = () => cmd('prev');
+$('#next').onclick = () => cmd('next');
+$('#play').onclick = () => { const t = nowPlaying(); playing = !playing; basePos = t; baseAt = performance.now(); paintPlay(); cmd('toggle'); };
+$('#pin').onclick = togglePin;
+
+// 展开：先让迷你条内容收拢淡出，再让主窗口带着入场动画出现
+async function expandToMain() {
+  if (document.body.classList.contains('leaving')) return;
+  document.body.classList.add('leaving');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  await new Promise(r => setTimeout(r, reduce ? 0 : 150));
+  try {
+    const res = await fetch('/api/window/normal', { method: 'POST' });
+    if (!res.ok) throw new Error('normal failed');
+  } catch (e) {
+    document.body.classList.remove('leaving');
+  }
+}
+$('#expand').onclick = expandToMain;
+
+// drag the frameless window by its background, double-click to expand
+const card = $('#card');
+card.addEventListener('mousedown', (e) => {
+  if (e.button !== 0 || e.target.closest('button')) return;
+  fetch('/api/window/mini_drag', { method: 'POST' }).catch(() => { });
+});
+card.addEventListener('dblclick', (e) => {
+  if (e.target.closest('button')) return;
+  expandToMain();
+});
+card.addEventListener('contextmenu', (e) => e.preventDefault());
+
+try {
+  if (location.search.indexOf('nosse') < 0) {
+    const es = new EventSource('/api/player/events');
+    es.onmessage = (ev) => {
+      try {
+        const d = JSON.parse(ev.data);
+        if (d.state) applyState(d.state);
+      } catch (e) { }
+    };
+  }
+} catch (e) { }
+setInterval(() => tick(false), 200);
+setInterval(pull, 2500);
+paintPin();
+pull();
+// 两帧后再落位，确保初始样式先绘制出来，过渡才会自然发生
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('pre')));
+</script>
+</body>
+</html>
